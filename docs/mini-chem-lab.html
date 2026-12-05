@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131e">
+<meta name="description" content="Интерактивный учебник по химии на основе набора «Мини-Химичка». Виртуальные реакции, карточки веществ и задания с разбором.">
+<title>Лаборатория реакций · Интерактивный учебник</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #11131e;
+  --panel: #1b1e2c;
+  --panel-dark: #161824;
+  --raised: #232635;
+  --line: #34384b;
+  --text: #f4f3fa;
+  --muted: #b7bbd1;
+  --lime: #e6fa78;
+  --violet: #cbbaff;
+  --good: #a7f1bc;
+  --bad: #ffb6b9;
+  --space: clamp(17px, 4vw, 42px);
+  --sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.56; }
+button, input, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.09; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+.wrap { width: min(1216px, calc(100% - var(--space) * 2)); margin-inline: auto; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 20; transform: translateY(-160%); padding: 8px 14px; color: var(--bg); background: var(--lime); border-radius: 6px; }
+.skip:focus { transform: none; }
+.top { background: #121420f5; border-bottom: 1px solid #2b2f3e; position: sticky; top: 0; z-index: 4; }
+.top-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 760; line-height: 1.05; letter-spacing: -.025em; }
+.brand small { display: block; color: var(--lime); font: 700 9px / 1.4 var(--mono); letter-spacing: .15em; margin-top: 3px; }
+.brand-icon { display: flex; align-items: end; justify-content: center; gap: 3px; width: 35px; height: 35px; padding: 8px 5px; background: #242936; border: 1px solid #3c4650; border-radius: 10px; }
+.brand-icon i { display: block; background: var(--lime); border-radius: 1px 1px 4px 4px; width: 4px; height: 9px; }
+.brand-icon i:nth-child(2) { height: 16px; }
+.brand-icon i:nth-child(3) { height: 12px; }
+.top nav { display: flex; gap: clamp(13px, 3vw, 34px); }
+.top nav a, .progress-link { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 620; }
+.top nav a:hover, .progress-link:hover { color: var(--lime); }
+.progress-link { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }
+.progress-icon { width: 9px; height: 9px; border: 2px solid var(--lime); border-radius: 50%; }
+.hero { display: grid; grid-template-columns: 1.02fr 1fr; align-items: stretch; gap: clamp(28px, 5.2vw, 76px); padding: clamp(38px, 6vw, 75px) 0 clamp(56px, 8vw, 100px); }
+.hero-copy { padding: clamp(15px, 2.4vw, 34px) 0 0; }
+.eyebrow { display: flex; align-items: center; gap: 9px; font: 700 11px / 1.42 var(--mono); letter-spacing: .112em; text-transform: uppercase; color: var(--lime); }
+.signal { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px #e6fa7875; flex: none; }
+h1 { margin-top: 21px; font-size: clamp(58px, 7.15vw, 104px); letter-spacing: -.085em; line-height: .96; font-weight: 800; }
+h1 em { color: var(--lime); font-style: normal; }
+.hero-desc { color: var(--muted); font-size: clamp(16px, 1.6vw, 20px); max-width: 430px; margin-top: 25px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.btn { min-height: 43px; border-radius: 9px; border: 1px solid transparent; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 15px; font-weight: 720; line-height: 1.28; transition: background .17s, border-color .17s; }
+.btn.primary { background: var(--lime); color: #1b2314; }
+.btn.primary:hover { background: #f2ffa9; }
+.btn.quiet { background: var(--raised); border-color: var(--line); }
+.btn.quiet:hover { border-color: var(--violet); }
+.btn:disabled { opacity: .53; cursor: default; }
+.text-link { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); text-decoration: none; font-weight: 680; }
+.text-link:hover, .kit-note a:hover, footer a:hover { color: var(--lime); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px clamp(13px, 2.3vw, 27px); margin-top: 36px; border-top: 1px solid var(--line); padding-top: 17px; color: var(--muted); font-size: 12px; }
+.hero-stats strong { color: var(--text); font: 700 15px var(--mono); margin-right: 4px; }
+.hero-art {
+  min-height: 405px; overflow: hidden; position: relative; isolation: isolate; display: grid; place-items: center;
+  border-radius: 23px; border: 1px solid #353950;
+  background:
+    linear-gradient(#7675ac18 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #7675ac18 1px, transparent 1px) center / 28px 28px,
+    radial-gradient(ellipse at 42% 72%, #3b3080 0%, #232549 44%, #1a1d32 74%, #181b2b 100%);
+}
+.art-label, .art-foot { position: absolute; left: 19px; right: 19px; color: #d3d4e4; font: 11px / 1.25 var(--mono); }
+.art-label { top: 19px; width: fit-content; padding: 7px 10px; border-radius: 6px; border: 1px solid #525676; background: #1a1d32d9; }
+.art-label span { display: inline-block; vertical-align: 1px; border: 1px solid var(--lime); width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.art-foot { bottom: 17px; display: flex; justify-content: space-between; }
+.art-foot span { display: flex; align-items: center; gap: 7px; }
+.art-foot span::before { content: ""; width: 6px; height: 6px; background: #a492ed; border-radius: 50%; }
+.art-foot span:nth-child(2)::before { background: #eed775; }
+.art-cross { position: absolute; color: #a79fdb; font: 18px var(--mono); }
+.cross-a { top: 39px; right: 42px; }
+.cross-b { bottom: 66px; left: 35px; }
+.art-tubes { display: flex; align-items: end; justify-content: center; gap: clamp(14px, 3.2vw, 44px); padding-top: 4px; position: relative; }
+.art-vessel { display: grid; justify-items: center; gap: 15px; }
+.art-vessel b { position: relative; z-index: 1; background: #252540; border: 1px solid #525278; padding: 3px 6px; min-width: 43px; border-radius: 5px; text-align: center; font: 700 13px / 1.2 var(--mono); }
+.glass { --glass-width: 67px; --glass-height: 209px; width: var(--glass-width); height: var(--glass-height); position: relative; isolation: isolate; border: 1px solid #d5dcff80; border-top: 0; border-radius: 0 0 35px 35px; background: linear-gradient(90deg, #c0d0ff33, #b2c2ff08 42%, #d7dfff27 83%, #cbd6ff57); box-shadow: inset 3px 0 6px #cbd6ff27, inset -5px 0 12px #e0e9ff1e, 0 8px 15px #10122169; }
+.glass::before { content: ""; position: absolute; z-index: 3; left: -5px; right: -5px; top: -5px; height: 10px; border-radius: 50%; border: 1px solid #e1e6ffb5; background: #c6d9fc18; box-shadow: 0 2px 3px #0709144a; }
+.glass::after { content: ""; position: absolute; z-index: 2; top: 12px; bottom: 16px; left: 8px; width: 3px; background: linear-gradient(#eef2ffa3, #edf3ff14 90%); border-radius: 999px; pointer-events: none; }
+.liquid { position: absolute; left: 2px; right: 2px; bottom: 2px; height: var(--fill, 55%); border-radius: 45% 45% 30px 30px / 6px 6px 30px 30px; background: linear-gradient(90deg, var(--fluid), color-mix(in srgb, var(--fluid) 60%, #13182b) 57%, var(--fluid)); box-shadow: inset 0 3px 12px #ffffff38, 0 0 30px color-mix(in srgb, var(--fluid) 27%, transparent); transition: background .32s, height .32s, box-shadow .32s; }
+.liquid::before { content: ""; z-index: 1; position: absolute; top: -1px; width: 100%; height: 10px; border-radius: 50%; background: #e9f1ff42; border-bottom: 1px solid #f1f5ff55; }
+.marks { position: absolute; z-index: 2; top: 25px; right: 7px; width: 8px; height: 59px; background: repeating-linear-gradient(to bottom, #f8f6ff6e 0 1px, transparent 1px 12px); }
+.art-blue { --fluid: #386bea; --fill: 65%; }
+.art-purple { --fluid: #a35aec; --fill: 48%; }
+.art-yellow { --fluid: #9fa4b38c; --fill: 57%; }
+.art-blue .glass { --glass-height: 195px; }
+.art-purple .glass { --glass-height: 225px; }
+.art-yellow .glass { --glass-height: 186px; }
+.stand { position: absolute; left: 15%; right: 15%; height: 33px; bottom: 87px; border-radius: 6px; border: 1px solid #dad0ff42; background: linear-gradient(0deg,#33324b,#555275 70%,#615d82 74%,#3b3b58); box-shadow: 0 22px 24px #15172b; }
+.stand i { position: absolute; bottom: -28px; left: 9%; right: 9%; height: 19px; border-left: 4px solid #44435e; border-right: 4px solid #44435e; }
+.sediment { position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 1; height: 29px; border-radius: 40% 40% 25px 25px / 9px 9px 24px 24px; background: radial-gradient(circle at 20% 20%, #fff8, transparent 6px), radial-gradient(circle at 64% 30%, #fff7, transparent 5px), var(--solid); box-shadow: 0 -3px 12px color-mix(in srgb, var(--solid) 50%, transparent); }
+.art-solid { --solid: #f4d15b; }
+.section { margin-bottom: clamp(55px, 8vw, 100px); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px 30px; margin-bottom: 24px; }
+.section-head h2 { font-size: clamp(34px, 5.1vw, 63px); letter-spacing: -.064em; margin-top: 9px; }
+.section-head > p { max-width: 330px; color: var(--muted); line-height: 1.48; }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 17px; }
+.filter { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 6px 11px; font-size: 13px; min-height: 36px; color: var(--muted); }
+.filter:hover, .filter[aria-pressed=true] { border-color: var(--lime); background: #333a2c; color: var(--lime); }
+.experiment-grid, .reagent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.reaction-card { background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel) 70%); border: 1px solid var(--line); min-height: 134px; border-radius: 13px; padding: 14px 14px 16px; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 8px; }
+.reaction-card[aria-pressed=true], .reaction-card:hover { border-color: var(--accent); }
+.reaction-card .tag { color: var(--accent); font: 11px / 1.3 var(--mono); }
+.reaction-card strong { display: block; font-size: clamp(16px, 2vw, 20px); line-height: 1.16; margin: 6px 0 5px; }
+.reaction-card .subtitle { display: block; color: var(--muted); font-size: 12px; line-height: 1.38; }
+.card-mark { color: var(--accent); display: grid; justify-self: end; align-self: stretch; align-content: space-between; justify-items: end; width: 44px; }
+.card-mark small { font-size: 16px; line-height: 1; }
+.chem-icon { display: grid; place-items: center; align-self: center; justify-self: center; border-radius: 9px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); width: 37px; height: 37px; font: 700 17px var(--mono); }
+.show-more-row { margin: 11px 0 17px; }
+.station { --accent: var(--violet); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.station-head { border-bottom: 1px solid var(--line); padding: clamp(16px, 2.6vw, 28px); display: flex; gap: 14px; justify-content: space-between; align-items: start; }
+.station-head h3 { font-size: clamp(24px, 4vw, 38px); letter-spacing: -.045em; margin-top: 7px; }
+.label { color: var(--accent, var(--violet)); font: 700 11px / 1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+.sim-badge { border: 1px solid var(--line); border-radius: 99px; padding: 5px 9px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.station-grid { display: grid; grid-template-columns: .9fr 1.1fr; }
+.station-visual { padding: clamp(15px, 2.6vw, 28px); border-right: 1px solid var(--line); min-width: 0; }
+.station-controls { padding: clamp(15px, 2.6vw, 28px); min-width: 0; }
+.stage { padding: 12px; min-height: 236px; position: relative; border: 1px solid #3e4260; display: grid; place-items: center; overflow: hidden; isolation: isolate; border-radius: 12px; background: linear-gradient(#7675ac17 1px, transparent 1px) center / 23px 23px, linear-gradient(90deg, #7675ac17 1px, transparent 1px) center / 23px 23px, radial-gradient(ellipse at center, #303555, #1d2032 74%); }
+.stage .glass { margin-top: 12px; --glass-width: 61px; --glass-height: 159px; }
+.stage .liquid { --fill: 63%; }
+.stage .marks { height: 48px; }
+.stage .visual-frame { position: absolute; top: 11px; left: 11px; color: #d9daf1; font: 11px var(--mono); }
+.metal { width: 18px; bottom: 11px; height: 68px; z-index: 2; position: absolute; left: 21px; transform: rotate(12deg); border: 1px solid #f1dfca63; border-radius: 3px; background: linear-gradient(90deg,#d9e3ed, #777f84); }
+.metal.copper { background: repeating-linear-gradient(22deg,#c67457,#e5a984 5px,#965a3b 8px); }
+.bubbles { position: absolute; inset: 20px 8px 11px; z-index: 2; }
+.bubbles i { position: absolute; bottom: 8px; width: 7px; height: 7px; left: var(--pos); border-radius: 50%; border: 1px solid #ecf1ff; animation: rise 2s var(--delay) infinite ease-in; }
+@keyframes rise { from { transform: translateY(0); opacity: .05; } 18% { opacity: 1; } to { transform: translateY(-96px); opacity: .15; } }
+.frames { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.frames button { font-size: 12px; padding: 6px 10px; min-height: 33px; }
+.frames button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.scene-description { color: var(--muted); font-size: 13px; min-height: 39px; }
+.station-controls h4, .breakdown h4 { font-size: 17px; line-height: 1.3; }
+.station-controls .label { margin-top: 15px; margin-bottom: 6px; }
+.station-controls > p, .breakdown p { color: var(--muted); margin-top: 7px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 33px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-dark); padding: 4px 8px; font: 700 13px var(--mono); }
+.chip:hover { border-color: var(--accent, var(--violet)); }
+.forecast { margin: 17px 0 10px; }
+.forecast legend { margin-bottom: 7px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 700; }
+.choice-list { display: grid; gap: 6px; }
+.option { display: flex; align-items: start; gap: 8px; padding: 7px 9px; background: var(--panel-dark); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; font-size: 13px; line-height: 1.37; }
+.option:has(input:checked) { border-color: var(--violet); background: #262438; }
+.option input { flex: none; margin: 2px 0 0; accent-color: var(--lime); }
+.sim-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+.feedback { font-size: 13px; margin-top: 8px; color: var(--muted); }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.breakdown { border-top: 1px solid var(--line); padding: clamp(15px, 2.6vw, 28px); }
+.breakdown-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.explain-card { padding: 13px; background: var(--panel-dark); border: 1px solid var(--line); border-radius: 10px; }
+.eq { display: block; color: var(--accent, var(--violet)); font: 700 clamp(13px, 1.8vw, 16px) / 1.5 var(--mono); white-space: normal; overflow-wrap: anywhere; padding-top: 7px; }
+.breakdown .chips { margin-top: 7px; }
+.lab-notes label, .search-label { display: block; font-weight: 700; margin-bottom: 5px; }
+textarea, input[type=search] { color: var(--text); background: var(--panel-dark); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+textarea { min-height: 75px; resize: vertical; }
+textarea::placeholder, input::placeholder { color: var(--muted); }
+.lab-notes small { display: block; margin-top: 3px; color: var(--muted); }
+.practice { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
+.practice h4 { margin: 3px 0 13px; }
+.questions { display: grid; gap: 10px; }
+.practice .questions, .final-test .questions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quiz-field { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-dark); }
+.quiz-field legend { font-size: 13px; padding: 0 4px; margin-bottom: 4px; }
+.quiz-field .option { background: var(--panel); }
+.quiz-field .option.is-right { border-color: #5da178; }
+.quiz-field .option.is-wrong { border-color: #bf707b; }
+.quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.quiz-score { font-weight: 700; }
+.kit-note { color: var(--muted); border-left: 2px solid var(--violet); padding-left: 11px; margin-bottom: 17px; max-width: 720px; }
+.search-label { font-size: 13px; }
+input[type=search] { max-width: 410px; margin-bottom: 12px; }
+.reagent-button { display: flex; text-align: left; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 10px; min-height: 63px; }
+.reagent-button:hover { border-color: var(--violet); }
+.swatch { flex: none; width: 13px; height: 13px; border-radius: 4px; background: var(--swatch); border: 1px solid #e3dcff78; box-shadow: 0 0 9px color-mix(in srgb, var(--swatch) 40%, transparent); }
+.reagent-button strong { display: block; font: 700 14px / 1.3 var(--mono); }
+.reagent-button small { color: var(--muted); font-size: 12px; line-height: 1.25; display: block; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.home-card { border: 1px solid var(--line); padding: clamp(17px, 2.4vw, 26px); background: var(--panel); border-radius: 15px; }
+.home-card .home-graphic { display: flex; align-items: center; gap: 7px; min-height: 28px; margin: 10px 0; }
+.home-graphic .tile { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; border-radius: 6px; border: 1px solid var(--line); font: 11px / 1.3 var(--mono); color: var(--text); }
+.home-card h3 { font-size: 24px; letter-spacing: -.025em; margin-top: 5px; }
+.home-card p, .home-card ol { margin: 8px 0; color: var(--muted); }
+.home-card ol { padding-left: 1.25em; }
+.home-card li + li { margin-top: 3px; }
+details summary { cursor: pointer; font-weight: 720; color: var(--violet); }
+.home-card details { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 13px; }
+.home-card .choice-list { margin-top: 6px; }
+.final-test { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(15px, 2.5vw, 26px); }
+.final-test > p { color: var(--muted); margin-bottom: 9px; }
+.footer { display: flex; align-items: start; gap: 20px 36px; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.footer > a { white-space: nowrap; }
+.footer details { max-width: 780px; }
+.footer p { margin-top: 9px; }
+.footer ul { padding-left: 1.35em; }
+dialog { width: min(475px, calc(100% - 30px)); max-height: 87vh; overflow: auto; padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--violet); border-radius: 15px; }
+dialog::backdrop { background: #0c0d17b9; }
+.dialog-body { position: relative; padding: 24px; }
+.dialog-body h2 { font-size: 25px; letter-spacing: -.03em; margin: 7px 40px 7px 0; }
+.dialog-body p { margin-top: 8px; color: var(--muted); }
+.dialog-body strong { color: var(--text); }
+.dialog-body .swatch { display: inline-block; margin-right: 7px; vertical-align: -1px; }
+.close { position: absolute; top: 10px; right: 10px; width: 42px; padding: 0; font-size: 22px; }
+.noscript { padding: 20px 0; }
+@media (max-width: 920px) {
+  h1 { font-size: clamp(47px, 8.3vw, 76px); }
+  .hero-art { min-height: 350px; }
+  .art-tubes .glass { --glass-width: 55px; }
+  .art-blue .glass { --glass-height: 166px; }
+  .art-purple .glass { --glass-height: 189px; }
+  .art-yellow .glass { --glass-height: 156px; }
+  .stand { bottom: 71px; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 104px; }
+  .top-inner { gap: 8px; min-height: auto; flex-wrap: wrap; padding: 8px 0 5px; }
+  .top nav { width: 100%; order: 2; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 5px; }
+  .top nav a { padding: 2px 4px; }
+  .hero { grid-template-columns: 1fr; padding-top: 28px; }
+  .hero-copy { padding-top: 0; }
+  h1 { font-size: clamp(53px, 12.4vw, 88px); }
+  .hero-desc { margin-top: 16px; }
+  .hero-actions { margin-top: 17px; }
+  .hero-stats { margin-top: 20px; padding-top: 11px; }
+  .hero-art { min-height: 265px; }
+  .art-tubes { gap: 24px; }
+  .art-tubes .glass { --glass-width: 44px; }
+  .art-blue .glass { --glass-height: 124px; }
+  .art-purple .glass { --glass-height: 152px; }
+  .art-yellow .glass { --glass-height: 113px; }
+  .stand { bottom: 49px; }
+  .cross-b { bottom: 51px; left: 20px; }
+  .art-foot { bottom: 10px; }
+  .section-head { flex-direction: column; align-items: start; gap: 6px; }
+  .experiment-grid, .reagent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reaction-card { min-height: 120px; padding: 10px; grid-template-columns: minmax(0, 1fr) 27px; }
+  .card-mark { width: 27px; }
+  .chem-icon { width: 26px; height: 29px; font-size: 13px; }
+  .station-grid { grid-template-columns: 1fr; }
+  .station-visual { border-right: 0; border-bottom: 1px solid var(--line); }
+  .home-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 450px) {
+  .station-head { flex-wrap: wrap; gap: 8px; }
+  .breakdown-grid, .practice .questions, .final-test .questions { grid-template-columns: 1fr; }
+  .footer { flex-direction: column; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+.stage .sediment { animation: settle .54s ease-out both; }
+.stage .metal.copper { animation: coat .5s ease-out both; }
+@keyframes settle { from { opacity: .14; transform: translateY(-18px) scaleY(.5); } to { opacity: 1; transform: none; } }
+@keyframes coat { from { filter: grayscale(1); } to { filter: none; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#experiments">К опытам</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Лаборатория<small>РЕАКЦИЙ</small></span></a>
+    <nav aria-label="Разделы учебника"><a href="#experiments">Опыты</a><a href="#reagents">Реактивы</a><a href="#home-lab">Дома</a><a href="#test">Тест</a></nav>
+    <a class="progress-link" href="#test" aria-label="Прогресс опытов"><span class="progress-icon" aria-hidden="true"></span><span id="top-progress"></span></a>
+  </div>
+</header>
+<main id="home">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Интерактивный учебник по химии</p>
+      <h1 id="hero-title">Лаборатория<br><em>реакций</em></h1>
+      <p class="hero-desc">Исследуй, что происходит в пробирке. Предскажи результат, запусти опыт и объясни наблюдение на языке химии.</p>
+      <div class="hero-actions"><a class="btn primary" href="#experiments">Открыть лабораторию <span aria-hidden="true">↗</span></a><a class="text-link" href="#home-lab">Опыты дома <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-stats"><span><strong id="hero-count">11</strong> симуляций</span><span><strong>18</strong> карточек веществ</span><span><strong>2</strong> опыта дома</span></div>
+    </div>
+    <div class="hero-art" aria-label="Три пробирки: с голубым раствором, фиолетовым раствором и жёлтым осадком">
+      <div class="art-label"><span></span> Пробирки в лаборатории</div>
+      <span class="art-cross cross-a" aria-hidden="true">+</span><span class="art-cross cross-b" aria-hidden="true">+</span>
+      <div class="stand" aria-hidden="true"><i></i></div>
+      <div class="art-tubes" aria-hidden="true">
+        <div class="art-vessel art-blue"><div class="glass"><div class="liquid"></div><div class="marks"></div></div><b>Cu²⁺</b></div>
+        <div class="art-vessel art-purple"><div class="glass"><div class="liquid"></div><div class="marks"></div></div><b>MnO₄⁻</b></div>
+        <div class="art-vessel art-yellow"><div class="glass"><div class="liquid"></div><div class="sediment art-solid"></div><div class="marks"></div></div><b>AgI</b></div>
+      </div>
+      <div class="art-foot" aria-hidden="true"><span>Цвет раствора</span><span>Осадок</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="experiments" aria-labelledby="experiments-title">
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Виртуальная лаборатория</p><h2 id="experiments-title">Выбери реакцию</h2></div><p>Опыты по составу «Мини-Химички». Все реакции этого раздела моделируются на экране.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр по типу реакции"></div>
+    <div class="experiment-grid" id="cards"></div>
+    <div class="show-more-row"><button id="show-more" class="btn quiet" type="button"></button></div>
+    <article id="station" class="station" aria-label="Рабочее место"></article>
+  </section>
+
+  <section class="wrap section" id="reagents" aria-labelledby="reagents-title">
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Справочник</p><h2 id="reagents-title">Жизнь реактивов</h2></div><p>Нажми на вещество, чтобы увидеть его формулу, характерные признаки и применение.</p></div>
+    <p class="kit-note">Состав взят из <a href="https://ximi4ka.ru/product/mini-himichka" target="_blank" rel="noopener noreferrer">карточки производителя</a>. Надписи на флаконах и комплектация могут отличаться. Сверяй их с этикетками своего набора.</p>
+    <label class="search-label" for="reagent-search">Поиск по названию или формуле</label>
+    <input id="reagent-search" type="search" placeholder="Например, CuSO₄ или медь" autocomplete="off">
+    <div id="reagent-items" class="reagent-grid"></div>
+  </section>
+
+  <section class="wrap section" id="home-lab" aria-labelledby="home-title">
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Практика дома</p><h2 id="home-title">Кухонная лаборатория</h2></div><p>Два опыта из пищевых продуктов. Возьми чистые стаканчики и попроси взрослого быть рядом.</p></div>
+    <div class="home-grid" id="home-items"></div>
+  </section>
+
+  <section class="wrap section final-section" id="test" aria-labelledby="test-title">
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Самопроверка</p><h2 id="test-title">От наблюдения к выводу</h2></div><p>8 задач на признаки реакций, роль частиц и записи уравнений. После проверки появится разбор каждого ответа.</p></div>
+    <div id="final-test" class="final-test"></div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a href="#home" class="text-link">К началу ↑</a>
+  <details><summary>Источники и безопасность</summary>
+    <p>Опыты с реактивами из комплекта здесь виртуальные. В наборе есть кислота, щёлочь и соединения тяжёлых металлов, в том числе соединение Cr(VI). Реальные опыты с комплектом проводит преподаватель в оборудованной лаборатории. Для домашнего раздела используй только перечисленные пищевые продукты и отдельную кухонную посуду.</p>
+    <ul>
+      <li><a href="https://ximi4ka.ru/product/mini-himichka" target="_blank" rel="noopener noreferrer">«Химичка» · состав набора</a></li>
+      <li><a href="https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1371&amp;p_lang=en&amp;p_version=1" target="_blank" rel="noopener noreferrer">ICSC · паспорт безопасности дихромата калия</a></li>
+      <li><a id="source-halides" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · осадки галогенидов</a></li>
+      <li><a href="https://chem.libretexts.org/Courses/College_of_Marin/CHEM_114%3A_Introductory_Chemistry/07%3A_Chemical_Reactions/7.06%3A_Precipitation_Reactions-_Reactions_in_Aqueous_Solution_That_Form_a_Solid" target="_blank" rel="noopener noreferrer">Chemistry LibreTexts · сокращённые ионные уравнения</a></li>
+      <li><a href="https://edu.rsc.org/experiments/microscale-reactions-of-positive-ions-with-sodium-hydroxide/757.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · осаждение гидроксидов металлов</a></li>
+      <li><a href="https://doi.org/10.1515/pac-2017-0410" target="_blank" rel="noopener noreferrer">IUPAC · интервал перехода фенолфталеина</a></li>
+      <li><a href="https://edu.rsc.org/experiments/displacement-reactions-between-metals-and-their-salts/720.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · реакции замещения металлов</a></li>
+      <li><a href="https://edu.rsc.org/experiments/exploring-the-chemistry-of-chromium-molybdenum-and-tungsten/520.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · равновесие соединений хрома</a></li>
+      <li><a href="https://edu.rsc.org/download?ac=500795#page=3" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · восстановление перманганата ионами железа(II)</a></li>
+      <li><a id="source-cabbage" target="_blank" rel="noopener noreferrer">American Chemical Society · индикатор из краснокочанной капусты</a></li>
+      <li><a id="source-soda" target="_blank" rel="noopener noreferrer">American Chemical Society · сода с уксусом</a></li>
+    </ul>
+  </details>
+</footer>
+<dialog id="substance-dialog" aria-labelledby="substance-title">
+  <div class="dialog-body"><button class="close btn quiet" type="button" aria-label="Закрыть карточку">×</button><div id="substance-card"></div></div>
+</dialog>
+<noscript><div class="wrap noscript">Для запуска симуляций и тестов включи JavaScript в браузере.</div></noscript>
+<script>
+const clear = '#9aaed476';
+const categories = {
+  all: 'Все опыты',
+  exchange: 'Обмен и осадки',
+  displacement: 'Замещение',
+  acid: 'Кислоты и основания',
+  redox: 'ОВР',
+  equilibrium: 'Равновесие',
+};
+const substances = {
+  cu: ['CuSO₄', 'Сульфат меди(II)', '#5289ec', 'Голубой раствор. За окраску отвечают гидратированные ионы Cu²⁺.', 'Соединения меди применяют в гальванике. Голубая окраска знакома по раствору медного купороса.'],
+  oh: ['NaOH', 'Гидроксид натрия', '#abbce4', 'Бесцветный раствор сильной щёлочи. Ионы OH⁻ повышают pH.', 'Используется в промышленном производстве мыла и бумаги.'],
+  ag: ['AgNO₃', 'Нитрат серебра', '#c4d2ec', 'Водный раствор бесцветный. Поставляет ионы Ag⁺.', 'В аналитической химии помогает распознавать галогенид-ионы по осадкам.'],
+  ki: ['KI', 'Иодид калия', '#c4d2ec', 'Обычно бесцветный раствор. В воде присутствуют K⁺ и I⁻.', 'Иодид калия применяют для йодирования поваренной соли.'],
+  ba: ['BaCl₂', 'Хлорид бария', '#cad8f3', 'Бесцветный раствор. Ионы Ba²⁺ обнаруживают сульфат-ионы по белому осадку.', 'В аналитической химии растворимые соли бария применяют для качественной пробы на сульфаты.'],
+  al: ['Al₂(SO₄)₃', 'Сульфат алюминия', '#c4d2ec', 'Бесцветный раствор. Ионы алюминия дают студенистый гидроксид.', 'Используется при водоподготовке как коагулянт.'],
+  fe: ['Fe', 'Железо', '#aeb6c5', 'Серый металл. В этой реакции атомы Fe переходят в раствор в виде Fe²⁺.', 'Железо составляет основу стали.'],
+  zn: ['Zn', 'Цинк', '#b0bfc9', 'Серебристо-серый металл. При окислении образует Zn²⁺.', 'Цинковое покрытие защищает сталь от коррозии.'],
+  feso: ['FeSO₄', 'Сульфат железа(II)', '#adce9c', 'Свежий раствор обычно бледно-зелёный. При контакте с воздухом Fe²⁺ постепенно окисляется.', 'Соединения железа(II) используют в анализе воды и промышленных растворов.'],
+  h: ['H₂SO₄', 'Серная кислота', '#c0c6ea', 'Бесцветный раствор. Создаёт кислую среду и нейтрализует основания.', 'Серная кислота служит электролитом в свинцово-кислотных аккумуляторах.'],
+  phen: ['C₂₀H₁₄O₄', 'Фенолфталеин', '#f282b9', 'Индикатор бесцветен в кислой и нейтральной среде и розовый в умеренно щелочной. Интервал перехода примерно pH 8,2–10,0.', 'Помогает отслеживать изменение pH в кислотно-основном анализе.'],
+  carb: ['(NH₄)₂CO₃', 'Карбонат аммония', '#c9d6f1', 'Водный раствор бесцветный. Карбонат-ион в кислой среде даёт CO₂.', 'Пищевой карбонат аммония используют в некоторых разрыхлителях. Реактив из набора предназначен для лаборатории.'],
+  mn: ['KMnO₄', 'Перманганат калия', '#b37cf3', 'Фиолетовый раствор. Цвет связан с ионами MnO₄⁻.', 'В аналитической химии используется для определения количества восстановителей.'],
+  cr: ['K₂Cr₂O₇', 'Дихромат калия', '#f29559', 'Оранжевый раствор. Цвет связан с формами хрома(VI). Дихромат токсичен, канцерогенен и опасен для окружающей среды.', 'Соединения Cr(VI) применялись в аналитической химии и обработке металлов.'],
+  ni: ['Ni(NO₃)₂', 'Нитрат никеля(II)', '#71cfb8', 'Зеленоватый раствор, содержащий ионы Ni²⁺.', 'Соединения никеля используются при изготовлении материалов для аккумуляторов и катализаторов.'],
+  co: ['CoSO₄', 'Сульфат кобальта(II)', '#ef9ba8', 'Водный раствор обычно розоватый. Оттенок связан с окружением ионов Co²⁺.', 'Соли кобальта применяют при производстве материалов для аккумуляторов.'],
+  po: ['K₃PO₄', 'Фосфат калия', '#c4d2ec', 'Бесцветный раствор со щелочной реакцией среды. Содержит фосфатные формы.', 'Соли фосфорной кислоты встречаются в удобрениях и буферных растворах.'],
+  sulfite: ['Na₂SO₃', 'Сульфит натрия', '#e3e7ed', 'Белый порошок. В растворе сульфит может окисляться до сульфата.', 'Сульфиты применяют там, где нужно связать кислород или замедлить окисление.'],
+  cuoh: ['Cu(OH)₂', 'Гидроксид меди(II)', '#5dbdf3', 'Голубой малорастворимый осадок. Медь остаётся в степени окисления +2.', 'Цвет осадка помогает распознавать ионы меди(II) в школьных качественных реакциях.'],
+  naso: ['Na₂SO₄', 'Сульфат натрия', '#cad8f3', 'Бесцветен в растворе. В записи полного ионного уравнения представлен отдельно ионами Na⁺ и SO₄²⁻.', 'В промышленности используется, например, при производстве стекла.'],
+  agi: ['AgI', 'Иодид серебра', '#f6d96e', 'Светло-жёлтый малорастворимый осадок. Светочувствительное соединение.', 'Галогениды серебра известны как светочувствительные компоненты фотоматериалов.'],
+  kno: ['KNO₃', 'Нитрат калия', '#c4d2ec', 'Бесцветен в растворе. Представлен ионами K⁺ и NO₃⁻.', 'Нитрат калия используют как источник азота и калия в удобрениях.'],
+  baso: ['BaSO₄', 'Сульфат бария', '#f3f2ee', 'Белый малорастворимый осадок.', 'Специальные препараты очищенного сульфата бария используют в рентгенодиагностике.'],
+  alcl: ['AlCl₃', 'Хлорид алюминия', '#c4d2ec', 'В ионной записи реакции остаются ионы алюминия и хлорида в растворе.', 'Соединения алюминия применяют в водоподготовке и химической промышленности.'],
+  cup: ['Cu', 'Медь', '#d98e63', 'Твёрдый красновато-бурый металл. Здесь образуется из Cu²⁺.', 'Медь хорошо проводит электрический ток, поэтому из неё делают провода.'],
+  znso: ['ZnSO₄', 'Сульфат цинка', '#c4d2ec', 'Растворимый сульфат. Ионы Zn²⁺ бесцветны в воде.', 'Соединения цинка применяют, в частности, как микроэлемент в растениеводстве.'],
+  aloh: ['Al(OH)₃', 'Гидроксид алюминия', '#f0efff', 'Белый студенистый осадок. Проявляет амфотерные свойства.', 'Способность растворяться в кислоте и в избытке щёлочи используют при распознавании алюминия.'],
+  aluminate: ['[Al(OH)₄]⁻', 'Тетрагидроксоалюминат-ион', '#b8c5eb', 'Растворимая форма алюминия в щелочной среде. Степень окисления Al равна +3.', 'Этот ион объясняет, почему осадок гидроксида алюминия исчезает в избытке щёлочи.'],
+  water: ['H₂O', 'Вода', '#b8c5eb', 'Бесцветная жидкость. В сокращённом ионном уравнении нейтрализации образуется из H⁺ и OH⁻.', 'Вода служит растворителем для большинства рассматриваемых реакций.'],
+  gas: ['CO₂', 'Углекислый газ', '#bec8ff', 'Бесцветный газ. В жидкости заметен по пузырькам.', 'Углекислый газ образует пузырьки в газированной воде и выделяется при дыхании.'],
+  amso: ['(NH₄)₂SO₄', 'Сульфат аммония', '#d2d7ee', 'Растворимая соль. В растворе остаются NH₄⁺ и SO₄²⁻.', 'Сульфат аммония используют как азотно-серное удобрение.'],
+  mn2: ['Mn²⁺', 'Ион марганца(II)', '#e4c4e3', 'В разбавленном водном растворе почти бесцветный, при большей концентрации бледно-розовый.', 'Эта форма марганца образуется при восстановлении перманганата в кислой среде.'],
+  fe3: ['Fe³⁺', 'Ион железа(III)', '#dcc48e', 'В зависимости от среды раствор может выглядеть желтоватым. Образуется при окислении Fe²⁺.', 'Различие между Fe²⁺ и Fe³⁺ важно в анализе железосодержащих материалов.'],
+  cro: ['CrO₄²⁻', 'Хромат-ион', '#f2d85f', 'Жёлтая форма Cr(VI), которая преобладает в щелочной среде.', 'Пара хромат–дихромат показывает, как pH влияет на состав равновесной смеси.'],
+  nioh: ['Ni(OH)₂', 'Гидроксид никеля(II)', '#7acdb1', 'Зеленоватый осадок. Степень окисления никеля остаётся +2.', 'Гидроксид никеля применяется в активных материалах для некоторых аккумуляторов.'],
+  nano: ['NaNO₃', 'Нитрат натрия', '#c4d2ec', 'Растворимая соль. В воде присутствуют ионы Na⁺ и NO₃⁻.', 'Нитрат натрия также известен как натриевая селитра.'],
+};
+const kit = ['cu', 'ki', 'mn', 'feso', 'phen', 'ag', 'al', 'ba', 'h', 'oh', 'cr', 'ni', 'co', 'carb', 'po', 'zn', 'fe', 'sulfite'];
+
+const experiments = [
+  {
+    id: 'copper', title: 'Голубой осадок', subtitle: 'Сульфат меди(II) и щёлочь', type: 'exchange', color: '#87baff', icon: '↓',
+    task: 'Ионы меди уже окрашивают раствор в голубой. Что изменится, если в модели появятся гидроксид-ионы?',
+    react: ['cu', 'oh'], product: ['cuoh', 'naso'],
+    before: ['#497de2', 'Однородный прозрачный голубой раствор.'],
+    after: [clear, 'Появляется голубая взвесь гидроксида меди(II), которая оседает.', '#5dbdf3'],
+    predict: ['Выделится газ', 'Появится голубой осадок', 'На стенках появится красный металл', 1],
+    equation: 'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
+    ionic: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓',
+    why: 'Гидроксид меди(II) малорастворим. Ионы Cu²⁺ и OH⁻ образуют твёрдые частицы. Na⁺ и SO₄²⁻ остаются в растворе.',
+    link: 'ОГЭ и ЕГЭ · условие протекания ионного обмена и сокращённое ионное уравнение.',
+    questions: [
+      ['Что свидетельствует об образовании новой твёрдой фазы?', ['Голубой цвет исходного раствора', 'Голубая взвесь и осадок на дне', 'Блеск стекла'], 1, 'Наблюдаем появление взвеси и осадка. Исходный раствор был прозрачным, хотя уже имел цвет.'],
+      ['Какие ионы образуют осадок?', ['Cu²⁺ и OH⁻', 'Na⁺ и SO₄²⁻', 'Cu²⁺ и Na⁺'], 0, 'Один Cu²⁺ связывается с двумя OH⁻.'],
+      ['К какому типу относится реакция?', ['Соединение простых веществ', 'Замещение', 'Ионный обмен'], 2, 'Реакция обмена идёт с образованием малорастворимого вещества.'],
+    ],
+  },
+  {
+    id: 'silver', title: 'Жёлтый след иодида', subtitle: 'Иодид калия и нитрат серебра', type: 'exchange', color: '#f5da80', icon: '↓',
+    task: 'Оба исходных раствора прозрачные и бесцветные. Предскажи, что станет видно после реакции.',
+    react: ['ki', 'ag'], product: ['agi', 'kno'],
+    before: [clear, 'Исходные растворы бесцветные. В пробирке нет видимых частиц.'],
+    after: [clear, 'Становится виден светло-жёлтый осадок иодида серебра.', '#f6d96e'],
+    predict: ['Выпадет светло-жёлтый осадок', 'Раствор станет фиолетовым', 'Выделится газ', 0],
+    equation: 'KI + AgNO₃ → AgI↓ + KNO₃',
+    ionic: 'Ag⁺ + I⁻ → AgI↓',
+    why: 'Ионы Ag⁺ и I⁻ образуют малорастворимый AgI. K⁺ и NO₃⁻ остаются в растворе. В модели исходные вещества известны, поэтому жёлтый осадок можно связать именно с AgI.',
+    link: 'ОГЭ и ЕГЭ · качественная реакция на I⁻ и признак ионного обмена.',
+    questions: [
+      ['Какое наблюдение характерно для модели?', ['Белые пузырьки', 'Прозрачный жёлтый раствор', 'Светло-жёлтые твёрдые частицы'], 2, 'Жёлтые частицы принадлежат осадку AgI.'],
+      ['Какой ион находится в растворе до и после опыта?', ['K⁺', 'I⁻, который вошёл в осадок', 'Ag⁺, который вошёл в осадок'], 0, 'Калий не входит в осадок. Поэтому K⁺ сокращают в полном ионном уравнении.'],
+      ['Что означает стрелка вниз?', ['Раствор нагрели', 'Выпал осадок', 'Выделился газ'], 1, 'Знаком ↓ помечают образование осадка.'],
+    ],
+  },
+  {
+    id: 'iron', title: 'Медь на железе', subtitle: 'Сульфат меди(II) и железо', type: 'displacement', extra: 'redox', color: '#eeae86', icon: 'e⁻',
+    task: 'В голубом растворе находится железо. Что произойдёт с поверхностью металла?',
+    react: ['cu', 'fe'], product: ['cup', 'feso'],
+    before: ['#497de2', 'Голубой раствор и серая поверхность железа.', '', 'metal'],
+    after: ['#91b093a5', 'На железе заметен красновато-бурый слой меди. Голубой оттенок ослабевает.', '', 'copper'],
+    predict: ['Поверхность покроется белым осадком', 'Железо станет ярко-фиолетовым', 'На железе появится красновато-бурый слой', 2],
+    equation: 'Fe + CuSO₄ → FeSO₄ + Cu',
+    ionic: 'Fe + Cu²⁺ → Fe²⁺ + Cu',
+    why: 'Железо активнее меди. Атом Fe отдаёт два электрона, а Cu²⁺ их принимает. Поверхность покрывает металлическая медь. В модели серый участок изображает поверхность железа.',
+    link: 'ОГЭ и ЕГЭ · ряд активности, реакция замещения, окисление и восстановление.',
+    questions: [
+      ['Что образует красновато-бурый слой?', ['Cu', 'FeSO₄', 'Cu(OH)₂'], 0, 'Это металлическая медь, образующаяся из ионов Cu²⁺.'],
+      ['Что происходит с железом?', ['Fe²⁺ принимает 2e⁻', 'Fe отдаёт 2e⁻ и превращается в Fe²⁺', 'Fe образует ион с отрицательным зарядом'], 1, 'Fe⁰ → Fe²⁺ + 2e⁻. Железо окисляется.'],
+      ['Как описать эту реакцию?', ['Обмен без изменения зарядов', 'Разложение одного вещества', 'И замещение, и ОВР'], 2, 'Металл замещает другой металл, при этом меняются степени окисления.'],
+    ],
+  },
+  {
+    id: 'barium', title: 'Белый осадок сульфата', subtitle: 'Хлорид бария и сульфат алюминия', type: 'exchange', color: '#d8e6ff', icon: '↓',
+    task: 'В пробирке встречаются ионы бария и сульфат-ионы. Как будет выглядеть продукт?',
+    react: ['ba', 'al'], product: ['baso', 'alcl'],
+    before: [clear, 'Прозрачный бесцветный раствор.'],
+    after: [clear, 'Раствор мутнеет. Видна белая взвесь сульфата бария.', '#f3f2ee'],
+    predict: ['Выпадет чёрный осадок', 'Появится белый осадок', 'Появится ярко-зелёная окраска раствора', 1],
+    equation: '3BaCl₂ + Al₂(SO₄)₃ → 3BaSO₄↓ + 2AlCl₃',
+    ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
+    why: 'Сульфат бария малорастворим. В сокращённую запись входят только ионы, образующие осадок. Алюминий и хлорид из неё сокращают.',
+    link: 'ОГЭ и ЕГЭ · качественная проба на сульфат-ион в модели с известными исходными веществами.',
+    questions: [
+      ['Какая формула у белого продукта?', ['BaCl₂', 'BaSO₄', 'AlCl₃'], 1, 'Белый осадок образован сульфатом бария.'],
+      ['В каком соотношении связываются Ba²⁺ и SO₄²⁻?', ['2 : 1', '1 : 2', '1 : 1'], 2, 'Заряды +2 и −2 компенсируют друг друга в отношении 1 : 1.'],
+      ['Что можно сказать о белом осадке в неизвестном растворе?', ['Нужно учитывать использованные реагенты и возможные другие осадки', 'Он всегда состоит из BaSO₄', 'Белый осадок всегда означает ОВР'], 0, 'Цвет осадка сам по себе не устанавливает состав.'],
+    ],
+  },
+  {
+    id: 'zinc', title: 'Цинк отдаёт электроны', subtitle: 'Сульфат меди(II) и цинк', type: 'displacement', extra: 'redox', color: '#f2bd99', icon: 'e⁻',
+    task: 'Сравни с опытом «Медь на железе». Что останется похожим, если вместо железа в модели взять цинк?',
+    react: ['cu', 'zn'], product: ['cup', 'znso'],
+    before: ['#497de2', 'Голубой раствор и серая поверхность цинка.', '', 'metal'],
+    after: [clear, 'Появляется красновато-бурый слой меди. При расходовании Cu²⁺ голубой цвет ослабевает.', '', 'copper'],
+    predict: ['Появится красновато-бурая медь', 'Выпадет жёлтый AgI', 'Образуется CO₂', 0],
+    equation: 'Zn + CuSO₄ → ZnSO₄ + Cu',
+    ionic: 'Zn + Cu²⁺ → Zn²⁺ + Cu',
+    why: 'Цинк активнее меди. Он окисляется до Zn²⁺. Ионы Cu²⁺ восстанавливаются до Cu, а сульфат остаётся в растворе.',
+    link: 'ОГЭ и ЕГЭ · направление замещения по ряду активности.',
+    questions: [
+      ['Какой продукт одинаков в опытах с цинком и железом?', ['ZnSO₄', 'FeSO₄', 'Cu'], 2, 'В обоих опытах Cu²⁺ превращается в медь.'],
+      ['Кто принимает электроны?', ['Cu²⁺', 'Zn', 'SO₄²⁻'], 0, 'Cu²⁺ принимает два электрона и становится Cu⁰.'],
+      ['Что произойдёт с Cu и раствором ZnSO₄ в тех же условиях?', ['Медь вытеснит цинк', 'Вытеснения цинка не будет', 'Выпадет AgI'], 1, 'Медь стоит ниже цинка в ряду активности и не вытесняет его из раствора соли.'],
+    ],
+  },
+  {
+    id: 'aluminium', title: 'Осадок, который исчезает', subtitle: 'Гидроксид алюминия и амфотерность', type: 'acid', extra: 'exchange', color: '#b8c8fe', icon: '⇄',
+    task: 'Рассмотри две стадии модели. Что произойдёт с белым осадком в избытке щёлочи?',
+    react: ['al', 'oh'], product: ['aloh', 'aluminate'],
+    before: [clear, 'Бесцветный прозрачный раствор.'],
+    mid: [clear, 'Первая стадия: образуется белый студенистый Al(OH)₃.', '#f0efff'],
+    after: [clear, 'В избытке щёлочи осадок растворяется. В растворе образуется [Al(OH)₄]⁻.'],
+    predict: ['Осадок станет медным', 'Выделится кислород', 'Белый осадок растворится', 2],
+    equation: 'Al₂(SO₄)₃ + 6NaOH → 2Al(OH)₃↓ + 3Na₂SO₄',
+    ionic: 'Al³⁺ + 3OH⁻ → Al(OH)₃↓',
+    equation2: 'Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻',
+    why: 'Сначала образуется малорастворимый гидроксид. В избытке OH⁻ он превращается в растворимый гидроксокомплекс. Гидроксид алюминия реагирует и с кислотой, и со щёлочью. Это амфотерность.',
+    link: 'ОГЭ и ЕГЭ · свойства амфотерных гидроксидов и роль избытка реагента.',
+    questions: [
+      ['Что видно на первой стадии?', ['Фиолетовый раствор', 'Белый студенистый осадок', 'Пузырьки газа'], 1, 'На первой стадии образуется Al(OH)₃.'],
+      ['Что становится с алюминием при растворении осадка?', ['Он переходит в состав [Al(OH)₄]⁻', 'Он выделяется как металл', 'Он покидает пробирку в составе газа'], 0, 'Алюминий остаётся в жидкости в составе растворимого гидроксокомплекса.'],
+      ['Какое свойство отвечает за поведение Al(OH)₃?', ['Летучесть', 'Горючесть', 'Амфотерность'], 2, 'Амфотерный гидроксид реагирует и с кислотами, и со щелочами.'],
+    ],
+  },
+  {
+    id: 'indicator', title: 'Куда ушёл розовый?', subtitle: 'Нейтрализация и фенолфталеин', type: 'acid', color: '#f6a0d4', icon: 'pH',
+    task: 'Щелочной раствор розовый из-за индикатора. Что видно, когда pH опускается ниже интервала перехода фенолфталеина?',
+    react: ['oh', 'h', 'phen'], product: ['water', 'naso'],
+    before: ['#e66baa', 'Розовый прозрачный раствор фенолфталеина в щелочной среде.'],
+    after: [clear, 'Розовая окраска исчезает. Раствор выглядит бесцветным.'],
+    predict: ['Выпадет розовый осадок', 'Розовая окраска исчезнет', 'Появится красноватый слой меди', 1],
+    equation: 'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O',
+    ionic: 'H⁺ + OH⁻ → H₂O',
+    why: 'Нейтрализация связывает H⁺ и OH⁻ в воду. При снижении pH меняется форма молекул фенолфталеина и исчезает розовая окраска. Бесцветность сама по себе не доказывает, что pH равен 7.',
+    link: 'ОГЭ и ЕГЭ · нейтрализация, кислотно-основный индикатор, ионное уравнение.',
+    questions: [
+      ['Какое наблюдение описывает экран?', ['Розовый цвет исчезает', 'Выпадает белый осадок', 'Появляются пузырьки'], 0, 'Фенолфталеин переходит в бесцветную форму при снижении pH.'],
+      ['Какие частицы образуют воду при нейтрализации?', ['Na⁺ и SO₄²⁻', 'H⁺ и Na⁺', 'H⁺ и OH⁻'], 2, 'Вода образуется из ионов водорода и гидроксид-ионов.'],
+      ['Доказывает ли бесцветность pH = 7?', ['Да, всегда', 'Нет, фенолфталеин бесцветен в ряде сред', 'Да, если раствор прозрачный'], 1, 'Фенолфталеин бесцветен также в кислой и слабощелочной среде ниже интервала перехода.'],
+    ],
+  },
+  {
+    id: 'carbonate', title: 'Пузырьки из карбоната', subtitle: 'Карбонат аммония в кислой среде', type: 'acid', extra: 'exchange', color: '#a5dcf6', icon: '↑',
+    task: 'В кислой среде карбонат-ион превращается. Какой признак можно увидеть в пробирке?',
+    react: ['carb', 'h'], product: ['gas', 'water', 'amso'],
+    before: [clear, 'В пробирке прозрачный бесцветный раствор.'],
+    after: [clear, 'В жидкости появляются и поднимаются пузырьки CO₂.', '', 'gas'],
+    predict: ['Появится фиолетовый цвет', 'Образуется красный металл', 'Выделится газ', 2],
+    equation: '(NH₄)₂CO₃ + H₂SO₄ → (NH₄)₂SO₄ + H₂O + CO₂↑',
+    ionic: 'CO₃²⁻ + 2H⁺ → H₂O + CO₂↑',
+    why: 'Карбонат последовательно связывает ионы H⁺. Образующаяся угольная кислота даёт воду и углекислый газ. Выделение газа способствует протеканию обмена.',
+    link: 'ОГЭ и ЕГЭ · реакция обмена с выделением газа и сокращённая ионная запись.',
+    questions: [
+      ['Какой газ выделяется по уравнению?', ['O₂', 'CO₂', 'H₂'], 1, 'Углерод из карбонат-иона переходит в молекулу CO₂.'],
+      ['Как отличить наблюдение от объяснения?', ['«Вижу пузырьки» - наблюдение, «образуется CO₂» - объяснение по уравнению', '«Выделяется CO₂» - прямое наблюдение состава газа', 'Пузырьки всегда означают кипение'], 0, 'По виду пузырьков нельзя определить состав газа. Его устанавливают по реакции или отдельной пробе.'],
+      ['Что стоит перед H⁺ в сокращённом уравнении?', ['3', '1', '2'], 2, 'Два H⁺ компенсируют заряд CO₃²⁻ и дают два атома водорода в молекуле воды.'],
+    ],
+  },
+  {
+    id: 'permanganate', title: 'Исчезновение фиолетового', subtitle: 'Перманганат и железо(II)', type: 'redox', color: '#c4a4ff', icon: 'e⁻',
+    task: 'Рассмотри модель восстановления перманганата в кислой среде. Что произойдёт с фиолетовой окраской?',
+    react: ['mn', 'feso', 'h'], product: ['mn2', 'fe3', 'water'],
+    before: ['#a161df', 'Характерная фиолетовая окраска ионов MnO₄⁻.'],
+    after: ['#bdab918a', 'Фиолетовая окраска исчезает при расходовании MnO₄⁻. Раствор может выглядеть слегка желтоватым.'],
+    predict: ['Фиолетовая окраска исчезнет', 'Выпадет белый BaSO₄', 'Цвет перейдёт в ярко-голубой', 0],
+    equation: '2KMnO₄ + 10FeSO₄ + 8H₂SO₄ → K₂SO₄ + 2MnSO₄ + 5Fe₂(SO₄)₃ + 8H₂O',
+    ionic: 'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O',
+    why: 'Марганец переходит из +7 в +2 и принимает пять электронов. Пять ионов Fe²⁺ отдают по одному электрону и превращаются в Fe³⁺. Продукт восстановления зависит от среды. Здесь рассматривается кислая.',
+    link: 'ЕГЭ · электронный баланс и роль кислотности среды в ОВР.',
+    questions: [
+      ['Сколько электронов принимает марганец в этой модели?', ['2', '7', '5'], 2, 'Переход из +7 в +2 соответствует приёму пяти электронов.'],
+      ['Как меняется железо?', ['Fe³⁺ → Fe²⁺', 'Fe²⁺ → Fe³⁺', 'Fe²⁺ → Fe⁰'], 1, 'Ион железа(II) отдаёт электрон и окисляется до Fe³⁺.'],
+      ['Какая частица отвечает за исходный фиолетовый цвет?', ['MnO₄⁻', 'Mn²⁺', 'Fe³⁺'], 0, 'Фиолетовая окраска характерна для перманганат-иона.'],
+    ],
+  },
+  {
+    id: 'chromium', title: 'Оранжевый и жёлтый', subtitle: 'Равновесие форм хрома(VI)', type: 'equilibrium', extra: 'acid', color: '#ffb57d', icon: '⇄',
+    task: 'При повышении pH изменяется соотношение форм хрома(VI). Какой цвет преобладает в щелочной среде?',
+    react: ['cr', 'oh'], product: ['cro', 'water'],
+    before: ['#eb8c45', 'Преобладает оранжевая дихроматная форма хрома(VI).'],
+    after: ['#dfcb62', 'Преобладает жёлтая хроматная форма хрома(VI).'],
+    predict: ['Раствор станет синим', 'Выпадет зелёный осадок', 'Раствор станет жёлтым', 2],
+    ionic: 'Cr₂O₇²⁻ + 2OH⁻ ⇄ 2CrO₄²⁻ + H₂O',
+    why: 'Повышение pH смещает равновесие в сторону жёлтого хромат-иона. И в хромате, и в дихромате степень окисления хрома равна +6. Это равновесие между формами вещества.',
+    link: 'ЕГЭ · смещение химического равновесия и вычисление степени окисления.',
+    questions: [
+      ['Какая форма соответствует жёлтой окраске?', ['CrO₄²⁻', 'Cr₂O₇²⁻', 'Cr³⁺'], 0, 'Жёлтый цвет характерен для хромат-иона.'],
+      ['Какова степень окисления хрома до и после?', ['+6 и +3', '+6 и +6', '+3 и +6'], 1, 'Для CrO₄²⁻ x − 8 = −2, для Cr₂O₇²⁻ 2x − 14 = −2. В обоих случаях x = +6.'],
+      ['Что означает двойная стрелка?', ['Выпадает сразу два осадка', 'Реакция идёт только вправо', 'Устанавливается обратимое равновесие'], 2, 'В растворе существуют взаимопревращающиеся формы, а их соотношение зависит от pH.'],
+    ],
+  },
+  {
+    id: 'nickel', title: 'Зелёный осадок никеля', subtitle: 'Нитрат никеля(II) и щёлочь', type: 'exchange', color: '#8bddbe', icon: '↓',
+    task: 'Раствор никеля уже зеленоватый. Как отличить сохранение цвета от образования осадка?',
+    react: ['ni', 'oh'], product: ['nioh', 'nano'],
+    before: ['#68b5a3', 'Прозрачный зеленоватый раствор.'],
+    after: [clear, 'Появляется зеленоватая взвесь гидроксида никеля(II), которая оседает.', '#7acdb1'],
+    predict: ['Образуется зеленоватый осадок', 'Останется только прозрачный раствор', 'Выделится бесцветный газ', 0],
+    equation: 'Ni(NO₃)₂ + 2NaOH → Ni(OH)₂↓ + 2NaNO₃',
+    ionic: 'Ni²⁺ + 2OH⁻ → Ni(OH)₂↓',
+    why: 'Ni²⁺ и OH⁻ образуют малорастворимый гидроксид никеля(II). Тот же принцип осаждения действует для Cu²⁺, но гидроксид меди имеет голубой цвет.',
+    link: 'ОГЭ и ЕГЭ · признаки реакции и общее правило получения малорастворимых гидроксидов.',
+    questions: [
+      ['Что отличает осадок от окрашенного раствора?', ['Стекло сохраняет форму', 'Видна взвесь, оседающая на дно', 'Любой зелёный цвет'], 1, 'Твёрдые частицы рассеивают свет и постепенно оседают.'],
+      ['Какие ионы остаются в растворе?', ['Ni²⁺ и OH⁻, которые вошли в осадок', 'Cu²⁺ и SO₄²⁻', 'Na⁺ и NO₃⁻'], 2, 'Натрий и нитрат являются ионами-наблюдателями.'],
+      ['Как меняется степень окисления Ni?', ['Остаётся +2', 'Переходит из +2 в 0', 'Переходит из +2 в +3'], 0, 'Ni²⁺ входит в Ni(OH)₂ и сохраняет степень окисления +2.'],
+    ],
+  },
+];
+
+const homeExperiments = [
+  {
+    id: 'cabbage', title: 'Цветовая шкала из капусты', color: '#d0adff',
+    materials: 'Краснокочанная капуста, вода комнатной температуры, пищевой пакет, лимонный сок, пищевая сода и три прозрачных стаканчика.',
+    colors: [['Лимон', '#ef92b3'], ['Вода', '#b99ce7'], ['Сода', '#83b3ef']],
+    steps: [
+      'Положи порванный лист капусты в пищевой пакет, добавь немного воды и разомни закрытый пакет, пока вода не окрасится.',
+      'Разлей окрашенную жидкость поровну по трём стаканчикам. Первый оставь для сравнения.',
+      'Во второй добавь немного лимонного сока, в третий - немного пищевой соды, заранее растворённой в воде. Сравни оттенки.',
+    ],
+    question: ['Какой стаканчик нужен, чтобы увидеть исходный оттенок?', ['С капустной водой без добавок', 'С содой', 'С лимонным соком'], 0, 'Стаканчик без добавок - контрольный. Он показывает исходный цвет индикатора.'],
+    answer: 'Лимон обычно даёт розовый или красноватый оттенок, раствор соды - синий или сине-зеленоватый. В капусте есть антоцианы, формы которых меняются с pH. Сравнивай со своим контрольным стаканчиком. Оттенки зависят от состава воды и количества добавок.',
+    prompt: 'Запиши три оттенка и отметь, какой стаканчик был контрольным.',
+  },
+  {
+    id: 'soda', title: 'Пузырьки на кухне', color: '#91d7f2',
+    materials: 'Пищевая сода, вода, столовый уксус 5–6% без добавок, два открытых стаканчика и поднос.',
+    colors: [['Вода', '#b9ccf3'], ['Уксус', '#e2c6ec'], ['CO₂', '#addceb']],
+    steps: [
+      'Поставь оба открытых стаканчика на поднос. В один налей столовую ложку воды, во второй - столовую ложку столового уксуса.',
+      'Добавь в каждый по щепотке пищевой соды. Оставь стаканчики открытыми и сравни, где появляются устойчивые пузырьки.',
+      'Запиши, что наблюдаешь, и сверь вывод с объяснением.',
+    ],
+    question: ['Что можно записать сразу по наблюдению?', ['По цвету пузырьков видно, что это CO₂', 'В стаканчике с уксусом заметно выделение пузырьков', 'Смесь закипела'], 1, 'Пузырьки видны, но их внешний вид не раскрывает состав газа.'],
+    answer: 'В уксусе гидрокарбонат натрия реагирует с уксусной кислотой. Получаются ацетат натрия, вода и углекислый газ. Сравнение с водой помогает отделить заметное выделение газа от простого растворения соды.',
+    equation: 'NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑',
+    prompt: 'Как отличались стаканчики? Опиши результат без названия газа.',
+  },
+];
+
+const finalQuestions = [
+  ['В прозрачном голубом растворе появилась голубая взвесь. Что наблюдали?', ['Окраску исходного раствора', 'Образование твёрдых частиц', 'Выделение газа'], 1, 'Наблюдение относится к новой твёрдой фазе. Исходный раствор уже был голубым.'],
+  ['Как записать образование иодида серебра в сокращённом виде?', ['K⁺ + NO₃⁻ → KNO₃↓', 'Ag⁺ + NO₃⁻ → AgNO₃↓', 'Ag⁺ + I⁻ → AgI↓'], 2, 'Ионы Ag⁺ и I⁻ образуют малорастворимый AgI. K⁺ и NO₃⁻ остаются в растворе.'],
+  ['Какой металл в реакции Fe + Cu²⁺ → Fe²⁺ + Cu восстанавливается?', ['Медь', 'Железо', 'Оба металла'], 0, 'Медь в составе Cu²⁺ принимает два электрона. Железо их отдаёт.'],
+  ['Как объяснить исчезновение Al(OH)₃ в избытке OH⁻?', ['Алюминий выделился как металл', 'Образовался растворимый [Al(OH)₄]⁻', 'Гидроксид превратился в газ'], 1, 'Амфотерный гидроксид переходит в растворимый гидроксокомплекс.'],
+  ['Что можно утверждать, если жидкость с фенолфталеином стала бесцветной при снижении pH?', ['pH стал ровно 7', 'Выпал бесцветный осадок', 'Индикатор перешёл в бесцветную форму'], 2, 'Бесцветность показывает состояние индикатора. Одному цвету соответствует диапазон pH.'],
+  ['Какой признак реакции карбоната с кислотой и как его объяснить?', ['Пузырьки, потому что образуется CO₂', 'Белый осадок, потому что образуется BaSO₄', 'Голубой цвет, потому что образуется Cu²⁺'], 0, 'Карбонат-ион в кислой среде даёт воду и углекислый газ.'],
+  ['Почему переход дихромат-иона в хромат-ион не считают ОВР?', ['Обе формы бесцветны', 'Степень окисления хрома сохраняется', 'В растворе отсутствуют ионы'], 1, 'Cr остаётся в степени окисления +6, хотя окраска меняется.'],
+  ['Кто является восстановителем в реакции MnO₄⁻ с Fe²⁺ в кислой среде?', ['H₂O', 'MnO₄⁻', 'Fe²⁺'], 2, 'Fe²⁺ отдаёт электрон, восстанавливает марганец и сам превращается в Fe³⁺.'],
+];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const storageKey = 'mini-chemistry.workbook.v1';
+let durable = true;
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+} catch {
+  durable = false;
+}
+const notebook = saved.notes || {};
+const attempts = saved.attempts || {};
+const completed = new Set(saved.completed || []);
+const simulations = saved.simulations || {};
+const cards = $('#cards');
+const filters = $('#filters');
+const more = $('#show-more');
+const station = $('#station');
+const dialog = $('#substance-dialog');
+const progress = $('#top-progress');
+const frameNames = {before: 'До реакции', mid: 'Первая стадия', after: 'После реакции'};
+let chosen = experiments[0];
+let category = 'all';
+let expanded = false;
+let dialogTrigger;
+
+function save() {
+  if (!durable) return;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      notes: notebook, attempts, completed: [...completed], simulations,
+    }));
+  } catch {
+    durable = false;
+  }
+}
+
+function updateProgress() {
+  progress.textContent = `${completed.size} / ${experiments.length}`;
+  progress.parentElement.setAttribute('aria-label', `Самопроверки без ошибок: ${completed.size} из ${experiments.length}`);
+}
+
+function chips(ids) {
+  return ids.map(id => `<button class="chip" type="button" data-substance="${id}" title="${substances[id][1]}">${substances[id][0]}</button>`).join('');
+}
+
+function showSubstance(id, trigger) {
+  const [formula, name, shade, property, use] = substances[id];
+  $('#substance-card').innerHTML = `
+    <p class="label"><span class="swatch" style="--swatch:${shade}"></span>${formula}</p>
+    <h2 id="substance-title">${name}</h2>
+    <p><strong>Как распознать.</strong> ${property}</p>
+    <p><strong>Где встречается.</strong> ${use}</p>`;
+  dialogTrigger = trigger;
+  dialog.showModal();
+  $('.close', dialog).focus();
+}
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-substance]');
+  if (trigger) showSubstance(trigger.dataset.substance, trigger);
+});
+$('.close', dialog).addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('close', () => dialogTrigger?.focus());
+
+function makeOption(prefix, index, text) {
+  return `<label class="option"><input type="radio" name="${prefix}" value="${index}"><span>${text}</span></label>`;
+}
+
+function notesMarkup(id, prompt) {
+  return `<div class="lab-notes">
+    <label for="notes-${id}">Дневник наблюдений</label>
+    <textarea id="notes-${id}" rows="2" maxlength="4000" placeholder="${prompt}"></textarea>
+    <small data-note-state aria-live="polite"></small>
+  </div>`;
+}
+
+function wireNotes(root, id) {
+  const field = $(`#notes-${id}`, root);
+  const state = $('[data-note-state]', root);
+  field.value = notebook[id] || '';
+  const update = () => {
+    state.textContent = durable
+      ? (field.value ? 'Запись сохранена в этом браузере.' : 'Запись сохранится в этом браузере.')
+      : 'Запись доступна до закрытия страницы.';
+  };
+  update();
+  field.addEventListener('input', () => {
+    notebook[id] = field.value;
+    save();
+    update();
+  });
+}
+
+function quizMarkup(questions, id, label = 'Проверить ответы') {
+  const fields = questions.map(([question, options], index) => `
+    <fieldset class="quiz-field">
+      <legend>${questions.length > 1 ? `${index + 1}. ` : ''}${question}</legend>
+      <div class="choice-list">${options.map((text, value) => makeOption(`${id}-${index}`, value, text)).join('')}</div>
+      <p class="feedback" data-feedback hidden></p>
+    </fieldset>`).join('');
+  return `<form data-quiz="${id}" novalidate>
+    <div class="questions">${fields}</div>
+    <div class="quiz-controls">
+      <button class="btn primary" type="submit">${label}</button>
+      <button class="btn quiet" type="reset" data-retry hidden>Начать заново</button>
+      <span class="quiz-score" role="status"></span>
+    </div>
+  </form>`;
+}
+
+function wireQuiz(form, questions, id, onPerfect) {
+  const fields = $$('fieldset', form);
+  const score = $('.quiz-score', form);
+  const retry = $('[data-retry]', form);
+  const values = () => fields.map(field => {
+    const checked = $('input:checked', field);
+    return checked ? Number(checked.value) : null;
+  });
+
+  function clearFeedback() {
+    score.textContent = '';
+    retry.hidden = true;
+    fields.forEach(field => {
+      $('[data-feedback]', field).hidden = true;
+      $$('.option', field).forEach(option => option.classList.remove('is-right', 'is-wrong'));
+    });
+  }
+
+  function showFeedback(answers) {
+    let correct = 0;
+    fields.forEach((field, index) => {
+      const [, options, expected, explanation] = questions[index];
+      const isCorrect = answers[index] === expected;
+      const feedback = $('[data-feedback]', field);
+      const optionEls = $$('.option', field);
+      if (isCorrect) correct++;
+      optionEls[expected].classList.add('is-right');
+      if (!isCorrect) optionEls[answers[index]].classList.add('is-wrong');
+      feedback.hidden = false;
+      feedback.className = `feedback ${isCorrect ? 'good' : 'bad'}`;
+      feedback.textContent = isCorrect ? `Верно. ${explanation}` : `Ответ: ${options[expected]}. ${explanation}`;
+    });
+    score.textContent = `Результат: ${correct} из ${questions.length}`;
+    retry.hidden = false;
+    if (correct === questions.length) onPerfect?.();
+  }
+
+  const latest = attempts[id];
+  if (latest?.answers.length === fields.length) {
+    latest.answers.forEach((answer, index) => {
+      if (answer !== null) {
+        const input = $(`input[value="${answer}"]`, fields[index]);
+        if (input) input.checked = true;
+      }
+    });
+    const restored = values();
+    if (latest.checked && restored.every(answer => answer !== null)) showFeedback(restored);
+  }
+
+  form.addEventListener('change', () => {
+    attempts[id] = {answers: values(), checked: false};
+    save();
+    clearFeedback();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const answers = values();
+    const missing = answers.findIndex(answer => answer === null);
+    if (missing !== -1) {
+      score.textContent = 'Ответь на все вопросы.';
+      $('input', fields[missing]).focus();
+      return;
+    }
+    attempts[id] = {answers, checked: true};
+    showFeedback(answers);
+    save();
+  });
+  form.addEventListener('reset', () => {
+    delete attempts[id];
+    save();
+    clearFeedback();
+    $('input', fields[0]).focus();
+  });
+}
+
+function showFrame(experiment, frame) {
+  const [fluid, description, solid, effect] = experiment[frame];
+  const stage = $('.stage', station);
+  const bubbles = [12, 35, 54, 74, 47].map((pos, index) =>
+    `<i style="--pos:${pos}%;--delay:-${index * 0.34}s"></i>`).join('');
+  stage.innerHTML = `
+    <span class="visual-frame">${frameNames[frame]}</span>
+    <div class="glass" style="--fluid:${fluid}" aria-hidden="true">
+      <div class="liquid"></div>
+      ${solid ? `<div class="sediment" style="--solid:${solid}"></div>` : ''}
+      ${['metal', 'copper'].includes(effect) ? `<div class="metal ${effect}"></div>` : ''}
+      ${effect === 'gas' ? `<div class="bubbles">${bubbles}</div>` : ''}
+      <div class="marks"></div>
+    </div>`;
+  $('.scene-description', station).textContent = description;
+  $$('[data-frame]', station).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.frame === frame)));
+}
+
+function renderStation(experiment) {
+  const state = simulations[experiment.id] ||= {ran: false, prediction: null};
+  const {id, title, type, color, task, react, product, predict, equation, equation2, ionic, why, link, questions} = experiment;
+  const frames = experiment.mid ? ['before', 'mid', 'after'] : ['before', 'after'];
+  station.style.setProperty('--accent', color);
+  station.innerHTML = `
+    <div class="station-head">
+      <div><p class="label">Рабочее место · ${categories[type]}</p><h3 tabindex="-1">${title}</h3></div>
+      <span class="sim-badge">Симуляция</span>
+    </div>
+    <div class="station-grid">
+      <div class="station-visual">
+        <div class="stage"></div>
+        <div class="frames" aria-label="Стадии модели">
+          ${frames.map(frame => `<button type="button" class="btn quiet" data-frame="${frame}" ${!state.ran && frame !== 'before' ? 'disabled' : ''}>${frameNames[frame]}</button>`).join('')}
+        </div>
+        <p class="scene-description" role="status"></p>
+      </div>
+      <div class="station-controls">
+        <h4>Как думаешь?</h4><p>${task}</p>
+        <p class="label">Вещества в модели</p>
+        <div class="chips">${chips(react)}</div>
+        <fieldset class="forecast"><legend>Твой прогноз</legend><div class="choice-list">
+          ${predict.slice(0, -1).map((text, value) => makeOption('prediction', value, text)).join('')}
+        </div></fieldset>
+        <div class="sim-actions">
+          <button class="btn primary" id="run-reaction" type="button"><span aria-hidden="true">▷</span> Запустить опыт</button>
+          <button class="btn quiet" id="reset-reaction" type="button" ${state.ran ? '' : 'hidden'}>Сбросить пробирку</button>
+        </div>
+        <p class="feedback" id="prediction-feedback" role="status"></p>
+      </div>
+    </div>
+    <div class="breakdown" ${state.ran ? '' : 'hidden'}>
+      <div class="breakdown-grid">
+        <div class="explain-card"><h4>За счёт чего идёт реакция?</h4><p>${why}</p><p>${link}</p></div>
+        <div class="explain-card"><h4>Что получилось?</h4>
+          ${equation ? `<span class="eq">${equation}</span>` : ''}
+          <span class="eq">${ionic}</span>
+          ${equation2 ? `<span class="eq">${equation2}</span>` : ''}
+          <div class="chips">${chips(product)}</div>
+        </div>
+      </div>
+      ${notesMarkup(id, 'Что изменилось? Отдельно запиши наблюдение и его объяснение.')}
+      <div class="practice"><h4>Проверь, что понял</h4>${quizMarkup(questions, id)}</div>
+    </div>`;
+
+  const predictionInputs = $$('input[name=prediction]', station);
+  const predictionFeedback = $('#prediction-feedback', station);
+  const breakdown = $('.breakdown', station);
+  const reset = $('#reset-reaction', station);
+  const frameButtons = $$('[data-frame]', station);
+  function showPrediction() {
+    predictionFeedback.className = 'feedback';
+    predictionFeedback.textContent = '';
+    if (!state.ran || state.prediction === null) return;
+    const matched = state.prediction === predict.at(-1);
+    predictionFeedback.classList.add(matched ? 'good' : 'bad');
+    predictionFeedback.textContent = matched ? 'Прогноз подтвердился.' : 'Сравни прогноз с тем, что появилось в пробирке.';
+  }
+
+  predictionInputs.forEach((input, index) => {
+    input.checked = state.prediction === index;
+    input.disabled = state.ran;
+    input.addEventListener('change', () => {
+      state.prediction = index;
+      save();
+    });
+  });
+  frameButtons.forEach(button => button.addEventListener('click', () => showFrame(experiment, button.dataset.frame)));
+  $('#run-reaction', station).addEventListener('click', () => {
+    state.ran = true;
+    predictionInputs.forEach(input => { input.disabled = true; });
+    frameButtons.forEach(button => { button.disabled = false; });
+    showFrame(experiment, experiment.mid ? 'mid' : 'after');
+    showPrediction();
+    reset.hidden = false;
+    breakdown.hidden = false;
+    save();
+  });
+  reset.addEventListener('click', () => {
+    state.ran = false;
+    state.prediction = null;
+    predictionInputs.forEach(input => {
+      input.checked = false;
+      input.disabled = false;
+    });
+    frameButtons.forEach(button => { button.disabled = button.dataset.frame !== 'before'; });
+    showFrame(experiment, 'before');
+    showPrediction();
+    breakdown.hidden = true;
+    reset.hidden = true;
+    predictionInputs[0].focus();
+    save();
+  });
+  showFrame(experiment, state.ran ? (experiment.mid ? 'mid' : 'after') : 'before');
+  showPrediction();
+  wireNotes(station, id);
+  wireQuiz($('form', station), questions, id, () => {
+    completed.add(id);
+    updateProgress();
+    const selected = $('button[aria-pressed=true] [data-card-mark]', cards);
+    if (selected) {
+      selected.textContent = '✓';
+      selected.title = 'Самопроверка пройдена';
+    }
+  });
+}
+
+function renderCards() {
+  const displayed = experiments.filter(item => category === 'all' || [item.type, item.extra].includes(category));
+  const visible = category === 'all' && !expanded ? displayed.slice(0, 3) : displayed;
+  cards.innerHTML = visible.map(({id, title, type, color, icon, subtitle}) => `
+    <button class="reaction-card" type="button" style="--accent:${color}" data-experiment="${id}" aria-pressed="${id === chosen.id}">
+      <span><span class="tag">${categories[type]}</span><strong>${title}</strong><span class="subtitle">${subtitle}</span></span>
+      <span class="card-mark" aria-hidden="true"><small data-card-mark ${completed.has(id) ? 'title="Самопроверка пройдена"' : ''}>${completed.has(id) ? '✓' : '↗'}</small><span class="chem-icon">${icon}</span></span>
+    </button>`).join('');
+  more.hidden = category !== 'all';
+  more.textContent = expanded ? 'Показать первые три опыта' : `Показать все опыты (${experiments.length})`;
+  more.setAttribute('aria-expanded', String(expanded));
+}
+filters.innerHTML = Object.entries(categories).map(([id, name]) =>
+  `<button class="filter" type="button" data-category="${id}" aria-pressed="${id === category}">${name}</button>`).join('');
+filters.addEventListener('click', event => {
+  const button = event.target.closest('[data-category]');
+  if (!button) return;
+  category = button.dataset.category;
+  $$('.filter', filters).forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+  renderCards();
+});
+more.addEventListener('click', () => {
+  expanded = !expanded;
+  renderCards();
+  if (expanded) $$('.reaction-card', cards)[3]?.focus();
+});
+cards.addEventListener('click', event => {
+  const button = event.target.closest('[data-experiment]');
+  if (!button) return;
+  chosen = experiments.find(item => item.id === button.dataset.experiment);
+  $$('.reaction-card', cards).forEach(card => card.setAttribute('aria-pressed', String(card === button)));
+  renderStation(chosen);
+  $('h3', station).focus({preventScroll: true});
+  station.scrollIntoView({block: 'start'});
+});
+
+function normalizeSearch(text) {
+  return text.normalize('NFKC').toLowerCase().replaceAll('ё', 'е').replaceAll('йод', 'иод').replace(/[\s()-]/g, '');
+}
+
+function renderReagents() {
+  const search = normalizeSearch($('#reagent-search').value);
+  const list = kit.filter(id => {
+    const [formula, name, , property] = substances[id];
+    return normalizeSearch(`${formula} ${name} ${property}`).includes(search);
+  });
+  $('#reagent-items').innerHTML = list.map(id => {
+    const [formula, name, swatch] = substances[id];
+    return `<button class="reagent-button" type="button" data-substance="${id}">
+      <span class="swatch" style="--swatch:${swatch}" aria-hidden="true"></span>
+      <span><strong>${formula}</strong><small>${name}</small></span>
+    </button>`;
+  }).join('') || '<p role="status">Такого вещества в списке нет. Попробуй другую формулу или название.</p>';
+}
+$('#reagent-search').addEventListener('input', renderReagents);
+
+function renderHome() {
+  $('#home-items').innerHTML = homeExperiments.map(({id, title, color, materials, colors, steps, question, answer, equation, prompt}) => `
+    <article class="home-card" id="home-${id}" style="--accent:${color}">
+      <p class="label">Опыт с пищевыми продуктами</p><h3>${title}</h3>
+      <div class="home-graphic" aria-hidden="true">
+        ${colors.map(([name, shade]) => `<span class="tile"><span class="swatch" style="--swatch:${shade}"></span>${name}</span>`).join('')}
+      </div>
+      <p><strong>Что взять.</strong> ${materials}</p>
+      <ol>${steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      ${notesMarkup(`home-${id}`, prompt)}
+      <details><summary>Посмотреть объяснение</summary>
+        <p>${answer}</p>
+        ${equation ? `<span class="eq">${equation}</span>` : ''}
+      </details>
+      <div class="practice">${quizMarkup([question], `home-${id}`, 'Проверить наблюдение')}</div>
+    </article>`).join('');
+  homeExperiments.forEach(item => {
+    const card = $(`#home-${item.id}`);
+    const id = `home-${item.id}`;
+    wireNotes(card, id);
+    wireQuiz($('form', card), [item.question], id);
+  });
+}
+
+$('#source-halides').href = 'https://edu.rsc.org/experiments/silver-and-lead-halides/1770.article';
+$('#source-cabbage').href = 'https://www.acs.org/education/activities/red-cabbage-indicator.html';
+$('#source-soda').href = 'https://www.acs.org/education/whatischemistry/adventures-in-chemistry/experiments/heat-up-cool-reactions.html';
+$('#hero-count').textContent = experiments.length;
+$('#final-test').innerHTML = `<p>Выбери по одному варианту в каждом вопросе.</p>${quizMarkup(finalQuestions, 'final', 'Проверить итоговый тест')}`;
+wireQuiz($('#final-test form'), finalQuestions, 'final');
+updateProgress();
+renderCards();
+renderStation(chosen);
+renderReagents();
+renderHome();
+
+</script>
+</body>
+</html>
