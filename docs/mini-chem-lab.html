@@ -238,13 +238,14 @@ dialog::backdrop { background: #0c0d17b9; }
   .hero-desc { margin-top: 16px; }
   .hero-actions { margin-top: 17px; }
   .hero-stats { margin-top: 20px; padding-top: 11px; }
-  .hero-art { min-height: 265px; }
+  .hero-art { min-height: 285px; }
+  .art-label { top: 12px; padding-block: 5px; }
   .art-tubes { gap: 24px; }
   .art-tubes .glass { --glass-width: 44px; }
   .art-blue .glass { --glass-height: 124px; }
   .art-purple .glass { --glass-height: 152px; }
   .art-yellow .glass { --glass-height: 113px; }
-  .stand { bottom: 49px; }
+  .stand { bottom: 55px; }
   .cross-b { bottom: 51px; left: 20px; }
   .art-foot { bottom: 10px; }
   .section-head { flex-direction: column; align-items: start; gap: 6px; }
@@ -287,7 +288,7 @@ dialog::backdrop { background: #0c0d17b9; }
       <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Интерактивный учебник по химии</p>
       <h1 id="hero-title">Лаборатория<br><em>реакций</em></h1>
       <p class="hero-desc">Исследуй, что происходит в пробирке. Предскажи результат, запусти опыт и объясни наблюдение на языке химии.</p>
-      <div class="hero-actions"><a class="btn primary" href="#experiments">Открыть лабораторию <span aria-hidden="true">↗</span></a><a class="text-link" href="#home-lab">Опыты дома <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-actions"><a class="btn primary" href="#experiments">Открыть лабораторию <span aria-hidden="true">↗︎</span></a><a class="text-link" href="#home-lab">Опыты дома <span aria-hidden="true">↓</span></a></div>
       <div class="hero-stats"><span><strong id="hero-count">11</strong> симуляций</span><span><strong>18</strong> карточек веществ</span><span><strong>2</strong> опыта дома</span></div>
     </div>
     <div class="hero-art" aria-label="Три пробирки: с голубым раствором, фиолетовым раствором и жёлтым осадком">
@@ -955,7 +956,7 @@ function renderCards() {
   cards.innerHTML = visible.map(({id, title, type, color, icon, subtitle}) => `
     <button class="reaction-card" type="button" style="--accent:${color}" data-experiment="${id}" aria-pressed="${id === chosen.id}">
       <span><span class="tag">${categories[type]}</span><strong>${title}</strong><span class="subtitle">${subtitle}</span></span>
-      <span class="card-mark" aria-hidden="true"><small data-card-mark ${completed.has(id) ? 'title="Самопроверка пройдена"' : ''}>${completed.has(id) ? '✓' : '↗'}</small><span class="chem-icon">${icon}</span></span>
+      <span class="card-mark" aria-hidden="true"><small data-card-mark ${completed.has(id) ? 'title="Самопроверка пройдена"' : ''}>${completed.has(id) ? '✓' : '↗︎'}</small><span class="chem-icon">${icon}</span></span>
     </button>`).join('');
   more.hidden = category !== 'all';
   more.textContent = expanded ? 'Показать первые три опыта' : `Показать все опыты (${experiments.length})`;
