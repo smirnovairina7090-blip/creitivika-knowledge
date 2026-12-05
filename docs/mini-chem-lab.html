@@ -270,6 +270,77 @@ dialog::backdrop { background: #0c0d17b9; }
 .stage .metal.copper { animation: coat .5s ease-out both; }
 @keyframes settle { from { opacity: .14; transform: translateY(-18px) scaleY(.5); } to { opacity: 1; transform: none; } }
 @keyframes coat { from { filter: grayscale(1); } to { filter: none; } }
+.mix-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 12px; }
+.mix-panel summary { color: var(--lime); min-height: 32px; padding: 4px 0; }
+.mix-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 9px; margin: 10px 0; }
+.mix-controls label { display: grid; gap: 4px; color: var(--muted); font-weight: 650; }
+.mix-controls select { display: block; min-width: 0; width: 100%; padding: 8px; min-height: 43px; color: var(--text); background: var(--panel-dark); border: 1px solid var(--line); border-radius: 7px; font: inherit; }
+.mix-help { color: var(--muted); font-size: 13px; }
+#mix-result:not(:empty) { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 9px; }
+.pair-links, .substance-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.pair-links button, .substance-links button { font-size: 13px; min-height: 36px; }
+.substance-links h3 { width: 100%; font-size: 15px; margin: 6px 0; }
+.catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; margin-bottom: 9px; }
+.catalog-head .btn { min-height: 34px; padding: 6px 10px; }
+#cards { max-height: 299px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; scrollbar-color: #67647d var(--panel-dark); align-content: start; padding: 4px; margin: 0 -4px 15px; }
+#cards.catalog-open { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
+.amount-settings { margin-top: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-dark); }
+.amount-settings legend { color: var(--accent); padding-inline: 5px; }
+.amount-settings p, .compare-actions p { color: var(--muted); margin-top: 6px; font-size: 12px; }
+.amount-field { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 2px 6px; align-items: center; }
+.amount-field + .amount-field { margin-top: 7px; }
+.amount-field label, .amount-field output { font: 700 13px var(--mono); color: var(--text); }
+.amount-field output { text-align: center; border-radius: 4px; background: var(--raised); padding: 4px 2px; }
+.amount-field input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 25px; accent-color: var(--accent); cursor: ew-resize; }
+.result-banner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--panel-dark); color: var(--accent); }
+.result-banner span { color: var(--muted); }
+.compare-actions { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; margin: 8px 0 15px; }
+.compare-actions .btn { min-height: 34px; font-size: 13px; }
+.compare-actions p { margin: 0; }
+.comparison { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+.comparison caption { text-align: left; font-weight: 740; padding-bottom: 6px; }
+.comparison td, .comparison th { padding: 5px 7px; border: 1px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.comparison thead { background: var(--raised); }
+.sim-badge { text-decoration: none; }
+.sim-badge:hover { border-color: var(--accent); }
+.stage .sediment { height: calc(7px + var(--quantity, .5) * 29px); }
+.stage .metal.copper, .stage .metal.deposit, .stage .metal.silver { background: linear-gradient(0deg, var(--coat) 0%, var(--coat) calc(7% + var(--quantity, .5) * 86%), #9ba8b5 95%); animation: coat .5s ease-out both; }
+.stage .metal.copper { --coat: #c97757; }
+.stage .metal.deposit { --coat: #555968; }
+.stage .metal.silver { --coat: #e0e6ef; }
+@media (max-width: 700px) {
+  .mix-controls { grid-template-columns: 1fr; }
+  .mix-controls .btn { justify-self: start; }
+  #cards { max-height: 284px; }
+  .catalog-head { align-items: start; }
+  .catalog-head .btn { flex: none; }
+}
+.practice-context { color: var(--muted); font-size: 13px; margin: -5px 0 11px !important; }
+.close { width: auto; min-height: 34px; padding: 5px 8px; font-size: 12px; }
+.card-mark small { width: 14px; height: 14px; position: relative; }
+.card-mark small::after { content: ""; width: 6px; height: 6px; position: absolute; top: 3px; right: 3px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
+.card-mark small.complete::after { width: 9px; height: 5px; border: 0; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+sub, sup { font-size: .75em; line-height: 0; }
+.chemical-arrow { display: inline-block; line-height: 0; width: .96em; height: .64em; position: relative; vertical-align: .04em; }
+.chemical-arrow::before { content: ""; position: absolute; top: 50%; left: .05em; width: .79em; border-top: 1px solid currentColor; }
+.chemical-arrow::after { content: ""; position: absolute; width: .27em; height: .27em; top: calc(50% - .11em); right: .15em; border-right: 1px solid currentColor; border-top: 1px solid currentColor; transform: rotate(45deg); }
+.chemical-arrow.up { transform: rotate(-90deg); }
+.chemical-arrow.down { transform: rotate(90deg); }
+.chemical-arrow.equilibrium::before { height: .24em; border-bottom: 1px solid currentColor; top: 27%; }
+.chemical-arrow.equilibrium::after { top: .055em; box-shadow: -.34em .34em 0 -.13em currentColor; }
+.compare-tubes { margin: 8px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.compare-tubes figure { border: 1px solid var(--line); background: var(--panel-dark); border-radius: 9px; margin: 0; padding: 8px; text-align: center; }
+.compare-tubes figcaption { color: var(--muted); font-weight: 680; padding-top: 6px; font-size: 13px; }
+.micro-stage { position: relative; display: grid; place-items: center; min-height: 105px; }
+.micro-stage .glass { --glass-width: 35px; --glass-height: 86px; }
+.micro-stage .marks { display: none; }
+.micro-stage .sediment { left: 3px; right: 3px; bottom: 3px; height: calc(3px + var(--quantity, .5) * 16px); }
+.micro-stage .metal { left: 12px; bottom: 5px; width: 9px; height: 34px; }
+.micro-stage .bubbles i { width: 5px; height: 5px; animation-name: rise-small; }
+.micro-stage .metal.copper { background: #c97757; }
+.micro-stage .metal.deposit { background: #555968; }
+.micro-stage .metal.silver { background: #e0e6ef; }
+@keyframes rise-small { from { transform: translateY(0); opacity: .1; } 18% { opacity: 1; } to { transform: translateY(-38px); opacity: .12; } }
 
 </style>
 </head>
@@ -278,7 +349,7 @@ dialog::backdrop { background: #0c0d17b9; }
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Лаборатория<small>РЕАКЦИЙ</small></span></a>
-    <nav aria-label="Разделы учебника"><a href="#experiments">Опыты</a><a href="#reagents">Реактивы</a><a href="#home-lab">Дома</a><a href="#test">Тест</a></nav>
+    <nav aria-label="Разделы учебника"><a href="#experiments">Опыты</a><a href="#mix">Пары</a><a href="#reagents">Реактивы</a><a href="#home-lab">Дома</a><a href="#test">Тест</a></nav>
     <a class="progress-link" href="#test" aria-label="Прогресс опытов"><span class="progress-icon" aria-hidden="true"></span><span id="top-progress"></span></a>
   </div>
 </header>
@@ -287,9 +358,9 @@ dialog::backdrop { background: #0c0d17b9; }
     <div class="hero-copy">
       <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Интерактивный учебник по химии</p>
       <h1 id="hero-title">Лаборатория<br><em>реакций</em></h1>
-      <p class="hero-desc">Исследуй, что происходит в пробирке. Предскажи результат, запусти опыт и объясни наблюдение на языке химии.</p>
-      <div class="hero-actions"><a class="btn primary" href="#experiments">Открыть лабораторию <span aria-hidden="true">↗︎</span></a><a class="text-link" href="#home-lab">Опыты дома <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-stats"><span><strong id="hero-count">11</strong> симуляций</span><span><strong>18</strong> карточек веществ</span><span><strong>2</strong> опыта дома</span></div>
+      <p class="hero-desc">Выбери два вещества, задай количество и запусти опыт. Сравни две пробы и объясни, что изменилось.</p>
+      <div class="hero-actions"><a class="btn primary" href="#experiments">Открыть лабораторию</a><a class="text-link" href="#home-lab">Опыты дома</a></div>
+      <div class="hero-stats"><span><strong id="hero-count">30</strong> симуляций</span><span><strong>18</strong> карточек веществ</span><span><strong>3</strong> опыта дома</span></div>
     </div>
     <div class="hero-art" aria-label="Три пробирки: с голубым раствором, фиолетовым раствором и жёлтым осадком">
       <div class="art-label"><span></span> Пробирки в лаборатории</div>
@@ -305,10 +376,20 @@ dialog::backdrop { background: #0c0d17b9; }
   </section>
 
   <section class="wrap section" id="experiments" aria-labelledby="experiments-title">
-    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Виртуальная лаборатория</p><h2 id="experiments-title">Выбери реакцию</h2></div><p>Опыты по составу «Мини-Химички». Все реакции этого раздела моделируются на экране.</p></div>
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Виртуальная лаборатория</p><h2 id="experiments-title">Выбери реакцию</h2></div><p>Здесь собраны виртуальные опыты со всеми 18 веществами «Мини-Химички». У каждого опыта можно менять соотношение реагентов.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Фильтр по типу реакции"></div>
-    <div class="experiment-grid" id="cards"></div>
-    <div class="show-more-row"><button id="show-more" class="btn quiet" type="button"></button></div>
+    <details class="mix-panel" id="mix">
+      <summary>Собрать свою пару из 18 реагентов</summary>
+      <div class="mix-controls">
+        <label>Первое вещество<select id="mix-first"></select></label>
+        <label>Второе вещество<select id="mix-second"></select></label>
+        <button class="btn primary" type="button" id="inspect-pair">Проверить пару</button>
+      </div>
+      <p class="mix-help">Доступны все 153 пары без повторений. Для изученных сочетаний откроется опыт или контрольная проба. Опыты с третьим участником помечены в результате.</p>
+      <div id="mix-result" role="status"></div>
+    </details>
+    <div class="catalog-head"><p id="catalog-count" role="status"></p><button class="btn quiet" id="show-more" type="button" aria-controls="cards" aria-expanded="false">Развернуть каталог</button></div>
+    <div class="experiment-grid" id="cards" tabindex="0" aria-label="Каталог опытов"></div>
     <article id="station" class="station" aria-label="Рабочее место"></article>
   </section>
 
@@ -316,12 +397,12 @@ dialog::backdrop { background: #0c0d17b9; }
     <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Справочник</p><h2 id="reagents-title">Жизнь реактивов</h2></div><p>Нажми на вещество, чтобы увидеть его формулу, характерные признаки и применение.</p></div>
     <p class="kit-note">Состав взят из <a href="https://ximi4ka.ru/product/mini-himichka" target="_blank" rel="noopener noreferrer">карточки производителя</a>. Надписи на флаконах и комплектация могут отличаться. Сверяй их с этикетками своего набора.</p>
     <label class="search-label" for="reagent-search">Поиск по названию или формуле</label>
-    <input id="reagent-search" type="search" placeholder="Например, CuSO₄ или медь" autocomplete="off">
+    <input id="reagent-search" type="search" placeholder="Например, CuSO4 или медь" autocomplete="off">
     <div id="reagent-items" class="reagent-grid"></div>
   </section>
 
   <section class="wrap section" id="home-lab" aria-labelledby="home-title">
-    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Практика дома</p><h2 id="home-title">Кухонная лаборатория</h2></div><p>Два опыта из пищевых продуктов. Возьми чистые стаканчики и попроси взрослого быть рядом.</p></div>
+    <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Практика дома</p><h2 id="home-title">Кухонная лаборатория</h2></div><p>Три опыта из пищевых продуктов. Возьми чистые стаканчики и попроси взрослого быть рядом.</p></div>
     <div class="home-grid" id="home-items"></div>
   </section>
 
@@ -331,7 +412,7 @@ dialog::backdrop { background: #0c0d17b9; }
   </section>
 </main>
 <footer class="wrap footer">
-  <a href="#home" class="text-link">К началу ↑</a>
+  <a href="#home" class="text-link">К началу</a>
   <details><summary>Источники и безопасность</summary>
     <p>Опыты с реактивами из комплекта здесь виртуальные. В наборе есть кислота, щёлочь и соединения тяжёлых металлов, в том числе соединение Cr(VI). Реальные опыты с комплектом проводит преподаватель в оборудованной лаборатории. Для домашнего раздела используй только перечисленные пищевые продукты и отдельную кухонную посуду.</p>
     <ul>
@@ -340,6 +421,8 @@ dialog::backdrop { background: #0c0d17b9; }
       <li><a id="source-halides" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · осадки галогенидов</a></li>
       <li><a href="https://chem.libretexts.org/Courses/College_of_Marin/CHEM_114%3A_Introductory_Chemistry/07%3A_Chemical_Reactions/7.06%3A_Precipitation_Reactions-_Reactions_in_Aqueous_Solution_That_Form_a_Solid" target="_blank" rel="noopener noreferrer">Chemistry LibreTexts · сокращённые ионные уравнения</a></li>
       <li><a href="https://edu.rsc.org/experiments/microscale-reactions-of-positive-ions-with-sodium-hydroxide/757.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · осаждение гидроксидов металлов</a></li>
+      <li><a href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Chem1_%28Lower%29/04%3A_The_Basics_of_Chemistry/4.04%3A_Chemical_Equations_and_Stoichiometry" target="_blank" rel="noopener noreferrer">Chemistry LibreTexts · избыток реагента и расчёт количества продукта</a></li>
+      <li><a href="https://edu.rsc.org/download?ac=513332" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · примеры ОВР</a></li>
       <li><a href="https://doi.org/10.1515/pac-2017-0410" target="_blank" rel="noopener noreferrer">IUPAC · интервал перехода фенолфталеина</a></li>
       <li><a href="https://edu.rsc.org/experiments/displacement-reactions-between-metals-and-their-salts/720.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · реакции замещения металлов</a></li>
       <li><a href="https://edu.rsc.org/experiments/exploring-the-chemistry-of-chromium-molybdenum-and-tungsten/520.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry · равновесие соединений хрома</a></li>
@@ -350,7 +433,7 @@ dialog::backdrop { background: #0c0d17b9; }
   </details>
 </footer>
 <dialog id="substance-dialog" aria-labelledby="substance-title">
-  <div class="dialog-body"><button class="close btn quiet" type="button" aria-label="Закрыть карточку">×</button><div id="substance-card"></div></div>
+  <div class="dialog-body"><button class="close btn quiet" type="button" aria-label="Закрыть карточку">Закрыть</button><div id="substance-card"></div></div>
 </dialog>
 <noscript><div class="wrap noscript">Для запуска симуляций и тестов включи JavaScript в браузере.</div></noscript>
 <script>
@@ -362,6 +445,8 @@ const categories = {
   acid: 'Кислоты и основания',
   redox: 'ОВР',
   equilibrium: 'Равновесие',
+  control: 'Контрольные пробы',
+  indicator: 'Индикаторы',
 };
 const substances = {
   cu: ['CuSO₄', 'Сульфат меди(II)', '#5289ec', 'Голубой раствор. За окраску отвечают гидратированные ионы Cu²⁺.', 'Соединения меди применяют в гальванике. Голубая окраска знакома по раствору медного купороса.'],
@@ -635,6 +720,414 @@ const finalQuestions = [
   ['Кто является восстановителем в реакции MnO₄⁻ с Fe²⁺ в кислой среде?', ['H₂O', 'MnO₄⁻', 'Fe²⁺'], 2, 'Fe²⁺ отдаёт электрон, восстанавливает марганец и сам превращается в Fe³⁺.'],
 ];
 
+Object.assign(substances, {
+  feoh: ['Fe(OH)₂', 'Гидроксид железа(II)', '#94a98d', 'Свежий осадок серо-зелёный. При контакте с воздухом темнеет из-за окисления Fe(II).', 'Помогает отличить Fe²⁺ от Fe³⁺ в качественном анализе.'],
+  cooh: ['Co(OH)₂', 'Гидроксид кобальта(II)', '#6599d4', 'Осадок может быть синим сразу после появления и розоветь при выдержке. Оттенок зависит от формы осадка.', 'Гидроксид кобальта используют при получении материалов для электрохимии.'],
+  cuph: ['Cu₃(PO₄)₂', 'Фосфат меди(II)', '#65aecc', 'Малорастворимое соединение меди(II), обычно голубого или голубовато-зелёного оттенка. В школьной записи состав осадка идеализирован.', 'Показывает, что фосфат-ионы образуют осадки со многими ионами металлов.'],
+  agph: ['Ag₃PO₄', 'Фосфат серебра', '#f4d369', 'Жёлтый малорастворимый осадок. Для его образования нужно три Ag⁺ на один PO₄³⁻.', 'Используется в качественном анализе и изучается как фотокаталитический материал.'],
+  agcl: ['AgCl', 'Хлорид серебра', '#f1f0f9', 'Белый малорастворимый осадок. Может темнеть на свету.', 'Осаждение AgCl лежит в основе школьной качественной пробы на хлорид.'],
+  baco: ['BaCO₃', 'Карбонат бария', '#edece5', 'Белый малорастворимый осадок. В опыте образуется из Ba²⁺ и CO₃²⁻.', 'Применяется при производстве керамики и специальных стёкол.'],
+  basu: ['BaSO₃', 'Сульфит бария', '#f3f0e2', 'Белый малорастворимый осадок. В сульфите степень окисления серы равна +4.', 'В качественном анализе одного белого цвета недостаточно, чтобы отличить его от сульфата бария.'],
+  so4: ['SO₄²⁻', 'Сульфат-ион', '#b9c9e6', 'Бесцветен в растворе. Степень окисления серы в нём +6.', 'Сульфаты встречаются в минералах, например в гипсе.'],
+  cr3: ['Cr³⁺', 'Ион хрома(III)', '#85ba9d', 'В водном растворе может выглядеть зелёным или фиолетовым в зависимости от окружения иона. Модель показывает зелёный оттенок.', 'Соединения хрома(III) входят в состав ряда пигментов.'],
+  cui: ['CuI', 'Иодид меди(I)', '#eee9d5', 'Чистый осадок белый или кремовый. В смеси с иодом часто кажется буроватым.', 'Иодид меди(I) используют в органическом синтезе и исследуют как полупроводник.'],
+  iodine: ['I₂', 'Иод', '#b08057', 'В данной модели придаёт смеси желтовато-бурую окраску. В избытке I⁻ часть иода находится в форме I₃⁻.', 'Иодометрия использует образование и расходование иода для количественного анализа.'],
+  agmetal: ['Ag', 'Серебро', '#d2dde8', 'Металлическое серебро серебристое. Мелкие кристаллы могут выглядеть серыми.', 'Серебро применяют в электронике и ювелирном деле.'],
+  cucl: ['CuCl₂', 'Хлорид меди(II)', '#6dbacf', 'В растворе его частицы дают голубые или зеленоватые оттенки, зависящие от концентрации и окружения Cu²⁺.', 'Соединения меди применяют в анализе и химическом производстве.'],
+});
+const kitSource = 'ОГЭ и ЕГЭ · наблюдение, сокращённое ионное уравнение и условия протекания реакции.';
+const newExperiments = [
+  {
+    id: 'iron-hydroxide', title: 'Серо-зелёный осадок железа', type: 'exchange', color: '#b5d3ab',
+    react: ['feso', 'oh'], product: ['feoh', 'naso'], before: ['#9fc1a6', 'Прозрачный бледно-зелёный раствор FeSO₄.'],
+    after: [clear, 'Появляется свежий серо-зелёный осадок Fe(OH)₂.', '#94a98d'],
+    task: 'Сравни окраску раствора и цвет свежей твёрдой фазы.',
+    predict: ['Серо-зелёный осадок', 'Белые кристаллы AgCl', 'Газ', 0],
+    equation: 'FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄', ionic: 'Fe²⁺ + 2OH⁻ → Fe(OH)₂↓',
+    why: 'Fe²⁺ связывает два OH⁻. Свежий осадок серо-зелёный. При выдержке на воздухе он может темнеть из-за окисления.',
+    question: ['Почему свежий осадок меняет цвет на воздухе?', ['Идёт дальнейшее окисление Fe(II)', 'Испаряется железо', 'Из раствора уходит сульфат натрия'], 0, 'Кислород воздуха окисляет соединения железа(II). Проба показывает исходное осаждение.'],
+  },
+  {
+    id: 'cobalt-hydroxide', title: 'Синий осадок из розового раствора', type: 'exchange', color: '#99bdeb',
+    react: ['co', 'oh'], product: ['cooh', 'naso'], before: ['#dd91ad', 'Розоватый раствор CoSO₄.'],
+    after: [clear, 'Появляется синий свежий осадок гидроксида кобальта(II).', '#6599d4'],
+    task: 'Как изменятся окраска и состояние вещества в начале осаждения?',
+    predict: ['Раствор только посветлеет', 'Выделится газ', 'Появится синий осадок', 2],
+    equation: 'CoSO₄ + 2NaOH → Co(OH)₂↓ + Na₂SO₄', ionic: 'Co²⁺ + 2OH⁻ → Co(OH)₂↓',
+    why: 'В начальной стадии может образоваться синий осадок, который при выдержке становится розоватым. Модель показывает свежую твёрдую фазу.',
+    question: ['Что можно заключить из синего цвета в этой пробе?', ['Кобальт обязательно перешёл в металл', 'Цвет осадка можно оценивать вместе с тем, когда его наблюдали', 'Это непременно гидроксид меди'], 1, 'Разные осадки могут выглядеть похоже, а оттенок иногда меняется со временем.'],
+  },
+  {
+    id: 'copper-phosphate', title: 'Два голубых осадка меди', type: 'exchange', color: '#82c6e7',
+    react: ['cu', 'po'], product: ['cuph'], before: ['#497de2', 'Прозрачный голубой раствор с ионами Cu²⁺.'],
+    after: [clear, 'Появляется голубоватый осадок. В модели он представлен фосфатом меди(II).', '#65aecc'],
+    task: 'Сравни эту пробирку с опытом, где был гидроксид меди. Можно ли отличить осадки только по цвету?',
+    predict: ['Появится голубоватый осадок', 'Отложится медный металл', 'Останется прозрачная жидкость', 0],
+    equation: '3CuSO₄ + 2K₃PO₄ → Cu₃(PO₄)₂↓ + 3K₂SO₄', ionic: '3Cu²⁺ + 2PO₄³⁻ → Cu₃(PO₄)₂↓',
+    why: 'Формальная модель осаждения использует простой фосфат. В реальном растворе состав твёрдой фазы зависит и от pH. Для вывода учитывай, какие ионы были в исходных веществах.',
+    question: ['Какой ион в формальной модели входит в этот осадок вместо OH⁻?', ['NO₃⁻', 'SO₄²⁻', 'PO₄³⁻'], 2, 'Фосфат-ионы образуют малорастворимое соединение с Cu²⁺.'],
+  },
+  {
+    id: 'silver-phosphate', title: 'Жёлтый осадок без иодида', type: 'exchange', color: '#f5da80',
+    react: ['ag', 'po'], product: ['agph', 'kno'], before: [clear, 'Оба раствора прозрачные.'],
+    after: [clear, 'Образуется жёлтый осадок фосфата серебра.', '#f4d369'],
+    task: 'Проверь, может ли жёлтый осадок образоваться в другой паре, чем AgNO₃ и KI.',
+    predict: ['Будет газ', 'Появится жёлтый осадок', 'Образуется медь', 1],
+    equation: '3AgNO₃ + K₃PO₄ → Ag₃PO₄↓ + 3KNO₃', ionic: '3Ag⁺ + PO₄³⁻ → Ag₃PO₄↓',
+    why: 'На один PO₄³⁻ приходится три Ag⁺. Осадок жёлтый, как и AgI, хотя у него другая формула.',
+    question: ['В какой пропорции Ag⁺ и PO₄³⁻ входят в осадок?', ['1 : 1', '1 : 3', '3 : 1'], 2, 'Три заряда +1 компенсируют один заряд −3.'],
+  },
+  {
+    id: 'silver-chloride', title: 'Белая проба на хлорид', type: 'exchange', color: '#d8e6ff',
+    react: ['ag', 'ba'], product: ['agcl'], before: [clear, 'Два прозрачных бесцветных раствора.'],
+    after: [clear, 'Появляется белая взвесь хлорида серебра.', '#f1f0f9'],
+    task: 'Сравни, какой осадок дают Cl⁻ и I⁻ при встрече с Ag⁺.',
+    predict: ['Выпадет белый осадок', 'Выпадет фиолетовый осадок', 'Выделится газ', 0],
+    equation: '2AgNO₃ + BaCl₂ → 2AgCl↓ + Ba(NO₃)₂', ionic: 'Ag⁺ + Cl⁻ → AgCl↓',
+    why: 'В BaCl₂ два хлорид-иона на одну формульную единицу. Осадок образуют Ag⁺ и Cl⁻, а Ba²⁺ и NO₃⁻ остаются в растворе.',
+    question: ['Как отличить AgCl от AgI в этих двух известных пробах?', ['AgCl белый, AgI жёлтый', 'AgCl жёлтый, AgI белый', 'Оба раствора дают газ'], 0, 'Цвет можно использовать для сравнения известных галогенидов серебра.'],
+  },
+  {
+    id: 'barium-copper', title: 'Белый осадок под голубым раствором', type: 'exchange', color: '#a2c6fc',
+    react: ['cu', 'ba'], product: ['baso', 'cucl'], before: ['#497de2', 'Раствор с ионами Cu²⁺ голубой.'],
+    after: ['#659edb', 'На фоне голубого раствора виден белый осадок BaSO₄.', '#f3f2ee'],
+    task: 'Раздели два наблюдения: цвет жидкости и цвет твёрдой фазы.',
+    predict: ['Исчезнет всё синее', 'Выделится CO₂', 'Появится белый осадок в окрашенном растворе', 2],
+    equation: 'CuSO₄ + BaCl₂ → BaSO₄↓ + CuCl₂', ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
+    why: 'Cu²⁺ остаётся в жидкости. Осадок образуют Ba²⁺ и SO₄²⁻. Изменение количества белого осадка не означает исчезновение Cu²⁺.',
+    question: ['Какой ион объясняет голубой оттенок жидкости?', ['Ba²⁺', 'Cu²⁺', 'Cl⁻'], 1, 'Гидратированные ионы меди(II) окрашивают раствор.'],
+  },
+  {
+    id: 'barium-cobalt', title: 'Белый осадок под розовым раствором', type: 'exchange', color: '#e5b7d5',
+    react: ['co', 'ba'], product: ['baso'], before: ['#dd91ad', 'Прозрачный розоватый раствор CoSO₄.'],
+    after: ['#dc9bb2', 'Под розоватой жидкостью виден белый осадок BaSO₄.', '#f3f2ee'],
+    task: 'Сравни с белым осадком в голубом растворе меди. Что меняет цвет жидкости?',
+    predict: ['Розовая жидкость и белый осадок', 'Полностью бесцветный раствор', 'Голубой осадок кобальта', 0],
+    equation: 'CoSO₄ + BaCl₂ → BaSO₄↓ + CoCl₂', ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
+    why: 'Ba²⁺ связывает сульфат. Ионы Co²⁺ остаются в водном растворе, поэтому сохраняется розоватая окраска. Оттенок в модели соответствует разбавленному раствору.',
+    question: ['Почему осадок белый, хотя жидкость розоватая?', ['Кобальт входит в BaSO₄', 'Осадок и раствор окрашены разными частицами', 'Весь кобальт выпал из раствора'], 1, 'Розовый цвет связан с Co²⁺ в растворе, а белая твёрдая фаза состоит из BaSO₄.'],
+  },
+  {
+    id: 'barium-carbonate', title: 'Карбонат даёт твёрдый осадок', type: 'exchange', color: '#d7e3ed',
+    react: ['ba', 'carb'], product: ['baco'], before: [clear, 'Бесцветные растворы.'],
+    after: [clear, 'Образуется белый осадок карбоната бария.', '#edece5'],
+    task: 'Сравни карбонат с солью бария и карбонат в кислой среде.',
+    predict: ['Появится белый осадок', 'Раствор станет красным', 'Выделится газ', 0],
+    equation: 'BaCl₂ + (NH₄)₂CO₃ → BaCO₃↓ + 2NH₄Cl', ionic: 'Ba²⁺ + CO₃²⁻ → BaCO₃↓',
+    why: 'С ионами Ba²⁺ карбонат образует малорастворимую соль. В отдельной модели с кислотой тот же карбонат-ион даёт CO₂.',
+    question: ['Почему одна пара даёт осадок, а другая газ?', ['Разный второй участник приводит к разным продуктам', 'CO₃²⁻ зависит от цвета пробирки', 'В обоих опытах образуется BaCO₃'], 0, 'Важны оба участника. Ba²⁺ связывает CO₃²⁻ в соль, а H⁺ приводит к образованию воды и газа.'],
+  },
+  {
+    id: 'sulfite-manganese', title: 'Сульфит обесцвечивает перманганат', type: 'redox', color: '#c4a4ff',
+    react: ['mn', 'sulfite', 'h'], product: ['mn2', 'so4', 'water'], before: ['#a161df', 'Исходный раствор окрашен перманганат-ионами.'],
+    after: [clear, 'В кислой модели фиолетовая окраска бледнеет. Образуются Mn²⁺ и SO₄²⁻.'],
+    task: 'Сравни с опытом, в котором перманганат восстанавливает железо(II).',
+    predict: ['Выпадет голубой осадок', 'Фиолетовый цвет ослабеет', 'Смесь станет ярко-красной', 1],
+    equation: '2KMnO₄ + 5Na₂SO₃ + 3H₂SO₄ → K₂SO₄ + 5Na₂SO₄ + 2MnSO₄ + 3H₂O',
+    ionic: '2MnO₄⁻ + 5SO₃²⁻ + 6H⁺ → 2Mn²⁺ + 5SO₄²⁻ + 3H₂O',
+    why: 'Сера в сульфите переходит из +4 в +6 и отдаёт два электрона. Марганец принимает пять электронов на атом. Модель фиксирует кислую среду и показывает основной суммарный процесс.',
+    question: ['На сколько увеличивается степень окисления серы?', ['На 1', 'На 5', 'На 2'], 2, 'В SO₃²⁻ сера имеет +4, а в SO₄²⁻ имеет +6.'],
+  },
+  {
+    id: 'sulfite-chromium', title: 'Оранжевый раствор зеленеет', type: 'redox', color: '#95d6a8',
+    react: ['cr', 'sulfite', 'h'], product: ['cr3', 'so4', 'water'], before: ['#eb8c45', 'В растворе преобладает оранжевая форма Cr(VI).'],
+    after: ['#7baa83', 'Появляется зеленоватый оттенок продуктов восстановления Cr(III).'],
+    task: 'Сравни два превращения дихромата. Здесь в модели добавлен восстановитель.',
+    predict: ['Появится синяя взвесь', 'Появится зелёный оттенок', 'Образуется металлическая медь', 1],
+    equation: 'K₂Cr₂O₇ + 3Na₂SO₃ + 4H₂SO₄ → Cr₂(SO₄)₃ + K₂SO₄ + 3Na₂SO₄ + 4H₂O',
+    ionic: 'Cr₂O₇²⁻ + 3SO₃²⁻ + 8H⁺ → 2Cr³⁺ + 3SO₄²⁻ + 4H₂O',
+    why: 'Cr(VI) восстанавливается до Cr(III), а сульфит окисляется до сульфата. В хромат-дихроматном равновесии степень окисления хрома остаётся +6. Здесь рассмотрена другая реакция, в фиксированной кислой среде.',
+    question: ['Как меняется степень окисления хрома?', ['+6 → +3', '+3 → +6', '+6 → +6'], 0, 'Каждый атом хрома принимает три электрона.'],
+  },
+  {
+    id: 'copper-iodide', title: 'Медь и иодид дают два признака', type: 'redox', extra: 'exchange', color: '#dcad85',
+    react: ['cu', 'ki'], product: ['cui', 'iodine'], before: ['#497de2', 'В растворе видна голубая окраска Cu²⁺.'],
+    after: ['#9e6f4a', 'Появляется светлый осадок CuI. Иод придаёт смеси бурый оттенок.', '#eee9d5'],
+    task: 'Проверь, могут ли в одной пробе одновременно появиться осадок и новая окраска жидкости.',
+    predict: ['Только бесцветная жидкость', 'Только пузырьки', 'Светлый осадок и бурая окраска', 2],
+    equation: '2CuSO₄ + 4KI → 2CuI↓ + I₂ + 2K₂SO₄', ionic: '2Cu²⁺ + 4I⁻ → 2CuI↓ + I₂',
+    why: 'Часть I⁻ окисляется до I₂, другая часть входит в CuI. При избытке иодида часть I₂ может переходить в раствор как I₃⁻. Оттенок показан условно.',
+    question: ['Какая формула у светлой твёрдой фазы?', ['CuI', 'CuSO₄', 'I₂'], 0, 'Медь восстанавливается до +1 и входит в малорастворимый CuI.'],
+  },
+  {
+    id: 'zinc-iron', title: 'Цинк вытесняет железо', type: 'displacement', extra: 'redox', color: '#bdcedf',
+    react: ['zn', 'feso'], product: ['fe', 'znso'], before: ['#a4bc9b', 'Серый цинк в бледно-зелёном растворе FeSO₄.', '', 'metal'],
+    after: [clear, 'В модели поверхность цинка покрывается тёмно-серым железом.', '', 'deposit'],
+    task: 'Здесь металлический налёт не красный. Какой металл вытесняется?',
+    predict: ['Медь', 'Железо', 'Серебро', 1],
+    equation: 'Zn + FeSO₄ → ZnSO₄ + Fe', ionic: 'Zn + Fe²⁺ → Zn²⁺ + Fe',
+    why: 'Цинк выше железа в ряду активности. Zn окисляется до Zn²⁺, Fe²⁺ восстанавливается до Fe. Уравнение описывает направление замещения. Скорость реального процесса зависит от поверхности и среды.',
+    question: ['Какой участник отдаёт электроны?', ['Fe²⁺', 'SO₄²⁻', 'Zn'], 2, 'Цинк отдаёт два электрона.'],
+  },
+  {
+    id: 'zinc-silver', title: 'Серебряный налёт на цинке', type: 'displacement', extra: 'redox', color: '#d2dfef',
+    react: ['zn', 'ag'], product: ['agmetal'], before: [clear, 'Серая поверхность цинка в бесцветном растворе.', '', 'metal'],
+    after: [clear, 'Появляется серебристо-серый налёт металлического серебра.', '', 'silver'],
+    task: 'Сравни электронный баланс с вытеснением меди или железа.',
+    predict: ['Появится серебристый налёт', 'Появится жёлтый AgI', 'Выделится CO₂', 0],
+    equation: 'Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag', ionic: 'Zn + 2Ag⁺ → Zn²⁺ + 2Ag',
+    why: 'Атом цинка отдаёт два электрона. Один Ag⁺ принимает один электрон, значит, на один Zn в уравнении приходится два Ag⁺.',
+    question: ['Сколько ионов Ag⁺ восстанавливает один атом Zn?', ['Один', 'Два', 'Три'], 1, 'Два электрона цинка принимают два иона Ag⁺.'],
+  },
+  {
+    id: 'barium-sulfite', title: 'Белый осадок сульфита', type: 'exchange', color: '#dbdfef',
+    react: ['ba', 'sulfite'], product: ['basu'], before: [clear, 'Прозрачные растворы. Сульфит натрия представлен в растворённом виде.'],
+    after: [clear, 'Появляется белый осадок BaSO₃.', '#f3f0e2'],
+    task: 'Сравни с пробой BaSO₄. Какие разные ионы приводят к похожему результату?',
+    predict: ['Зелёный раствор', 'Белый осадок', 'Бурый металл', 1],
+    equation: 'BaCl₂ + Na₂SO₃ → BaSO₃↓ + 2NaCl', ionic: 'Ba²⁺ + SO₃²⁻ → BaSO₃↓',
+    why: 'Сульфит-ион даёт с Ba²⁺ белый осадок. Сульфат тоже даёт белый осадок. Для различения учитывают состав исходного раствора и дополнительные признаки.',
+    question: ['Какой анион входит в BaSO₃?', ['SO₄²⁻', 'S²⁻', 'SO₃²⁻'], 2, 'В сульфите три атома кислорода. В сульфате четыре.'],
+  },
+  {
+    id: 'phosphate-indicator', title: 'Почему соль окрашивает индикатор', type: 'indicator', extra: 'acid', color: '#f6a0d4',
+    react: ['phen', 'po'], product: ['phen'], before: [clear, 'Индикатор в нейтральной водной модели бесцветный.'],
+    after: ['#e66baa', 'Фенолфталеин становится розовым в щелочной среде фосфата калия.'],
+    task: 'K₃PO₄ записан как соль. Может ли раствор соли быть щелочным?',
+    predict: ['Да, индикатор окрасится в розовый', 'Появится жёлтый осадок', 'Выделится газ', 0],
+    ionic: 'PO₄³⁻ + H₂O ⇄ HPO₄²⁻ + OH⁻',
+    why: 'Фосфат-ион связывает протон воды. Появление OH⁻ повышает pH, а фенолфталеин показывает изменение среды. Насыщенность оттенка на экране условная.',
+    question: ['Что объясняет появление щелочной среды?', ['Гидролиз фосфат-иона', 'Образование металлического калия', 'Выделение CO₂'], 0, 'При взаимодействии фосфат-иона с водой появляются OH⁻.'],
+  },
+  {
+    id: 'barium-acid', title: 'Сульфат из кислоты', type: 'exchange', color: '#d8e6ff',
+    react: ['ba', 'h'], product: ['baso'], before: [clear, 'В исходных пробах нет видимой взвеси.'],
+    after: [clear, 'Появляется белый осадок сульфата бария.', '#f3f2ee'],
+    task: 'Сравни с сульфатом алюминия. Откуда ещё может поступить сульфат?',
+    predict: ['Раствор окрасится розовым', 'Выделится газ', 'Появится белый осадок', 2],
+    equation: 'BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl', ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
+    why: 'Сульфат-ионы в растворе связываются в BaSO₄. По мере осаждения смещается равновесие диссоциации гидросульфат-иона. Формальная запись показывает общий перенос сульфата.',
+    question: ['Какое вещество выпадает из раствора?', ['BaSO₄', 'HCl', 'BaCl₂'], 0, 'Сульфат бария малорастворим.'],
+  },
+  {
+    id: 'iodide-base-control', title: 'Два раствора без видимого признака', type: 'control', color: '#b2bdcc',
+    react: ['ki', 'oh'], product: [], before: [clear, 'Оба исходных раствора бесцветны.'],
+    after: [clear, 'Раствор остаётся прозрачным. Видимого признака реакции в модели нет.'],
+    task: 'Спрогнозируй, будет ли осадок, если к иодиду вместо Ag⁺ попадают K⁺, Na⁺ и OH⁻.',
+    predict: ['Заметных изменений не будет', 'Появится AgI', 'Выделится O₂', 0],
+    ionic: 'K⁺, I⁻, Na⁺, OH⁻ остаются в растворе.',
+    why: 'Все указанные ионы остаются растворёнными. В заданной модели отсутствует суммарная ионная реакция с осадком, газом или водой.',
+    question: ['Чего не хватает для образования AgI?', ['SO₄²⁻', 'Ag⁺', 'OH⁻'], 1, 'Для осадка AgI нужны ионы серебра и иодида.'],
+  },
+  {
+    id: 'iron-control', title: 'Железо в растворе своей соли', type: 'control', color: '#b2c4b8',
+    react: ['fe', 'feso'], product: [], before: ['#a2bd9a', 'Серое железо в бледно-зелёном растворе FeSO₄.', '', 'metal'],
+    after: ['#a2bd9a', 'В модели замещения видимого изменения нет.', '', 'metal'],
+    task: 'Сравни с железом в растворе CuSO₄. Есть ли здесь другой металл, который можно вытеснить?',
+    predict: ['Слой меди', 'Слой серебра', 'Заметного замещения не будет', 2],
+    ionic: 'Fe и Fe²⁺ присутствуют до и после опыта.',
+    why: 'В паре есть железо и ионы железа. Здесь нет другого металла, который мог бы образоваться в результате замещения. Модель не рассматривает длительную коррозию.',
+    question: ['Чем эта пара отличается от Fe и CuSO₄?', ['В ней нет Cu²⁺', 'В ней нет ионов', 'В ней есть ионы Ag⁺'], 0, 'Сульфат железа(II) содержит Fe²⁺ и SO₄²⁻.'],
+  },
+  {
+    id: 'nickel-iodide-control', title: 'Иодид и соль никеля', type: 'control', color: '#99cfc3',
+    react: ['ni', 'ki'], product: [], before: ['#68b5a3', 'Зеленоватый раствор нитрата никеля.'],
+    after: ['#68b5a3', 'Сохраняется зеленоватый раствор без осадка. Разбавление в модели показано условно.'],
+    task: 'Сравни три пары с KI. Серебро даёт AgI, медь даёт CuI и иод. Что видно с Ni²⁺ в этой модели?',
+    predict: ['Выпадет AgI', 'Заметного осаждения не будет', 'Выделится пузырящийся газ', 1],
+    ionic: 'Ni²⁺, I⁻, K⁺ и NO₃⁻ остаются в растворе.',
+    why: 'Иодид никеля(II) растворим в воде. В этой простой водной модели ионы остаются в растворе. Это контрольная пара для сравнения с Ag⁺ и Cu²⁺.',
+    question: ['Чем эта модель отличается от пробы с AgNO₃?', ['С Ni²⁺ нет малорастворимого AgI', 'В пробирке вообще нет ионов', 'Никель образует AgI'], 0, 'Исходный катион здесь Ni²⁺. В исходных веществах нет Ag⁺.'],
+  },
+];
+
+for (const item of newExperiments) {
+  item.subtitle = item.react.slice(0, 2).map(id => substances[id][0]).join(' + ');
+  item.icon = {exchange: '↓', displacement: 'e⁻', redox: 'e⁻', indicator: 'pH', control: '≈'}[item.type];
+  item.link = kitSource;
+  const [utterance, ...rest] = item.predict;
+  item.questions = [
+    ['Что было видно в пробирке при достаточном количестве обоих реагентов?', [utterance, ...rest.slice(0, -1)], rest.at(-1), item.after[1]],
+    item.question,
+  ];
+  experiments.push(item);
+}
+
+homeExperiments.push({
+  id: 'amounts', title: 'Где закончилась сода?', color: '#e6fa78',
+  materials: 'Пищевая сода, столовый уксус 5–6%, два открытых стаканчика, чайная ложка и поднос.',
+  colors: [['Одинаковый уксус', '#e3bce9'], ['Две порции соды', '#b0d8e9']],
+  steps: [
+    'Поставь оба стаканчика на поднос. Отмерь в каждый по одной чайной ложке столового уксуса.',
+    'В первый стаканчик всыпь маленькую щепотку пищевой соды, во второй - две примерно такие же щепотки. Стаканчики оставь открытыми.',
+    'Сравни шипение в первые секунды и посмотри на дно через минуту. Запиши, в какой пробе остались крупинки. Если различие трудно заметить, отметь это в дневнике.',
+  ],
+  question: ['Что корректно сравнить по этому опыту?', ['Точное число молекул газа по высоте пены', 'Видимое шипение и наличие крупинок после реакции', 'Температуру газа по громкости звука'], 1, 'Шипение и остаток твёрдой соды можно наблюдать. Для измерения объёма газа нужен отдельный способ.'],
+  answer: 'Две порции помогают проверить, изменилось ли видимое шипение и осталась ли твёрдая сода. Если уксусная кислота уже израсходована, дополнительная сода не даст больше CO₂. Размер щепотки влияет на результат.',
+  prompt: 'Сравни обе пробы. Что ты увидел в первые секунды и через минуту?',
+});
+
+const models = {
+  copper: {coefficients: [1, 2, 1], colored: 0},
+  silver: {coefficients: [1, 1, 1]},
+  iron: {coefficients: [1, 1, 1], colored: 0},
+  barium: {coefficients: [3, 1, 3]},
+  zinc: {coefficients: [1, 1, 1], colored: 0},
+  aluminium: {kind: 'amphoteric', labels: ['Al³⁺ из Al₂(SO₄)₃', 'OH⁻ из NaOH'], defaults: [2, 8]},
+  indicator: {kind: 'neutralization', coefficients: [2, 1, 2]},
+  carbonate: {coefficients: [1, 1, 1]},
+  permanganate: {coefficients: [1, 5, 1], colored: 0, defaults: [2, 10]},
+  chromium: {kind: 'equilibrium', defaults: [5, 10]},
+  nickel: {coefficients: [1, 2, 1], colored: 0},
+  'iron-hydroxide': {coefficients: [1, 2, 1], colored: 0},
+  'cobalt-hydroxide': {coefficients: [1, 2, 1], colored: 0},
+  'copper-phosphate': {coefficients: [3, 2, 1], colored: 0},
+  'silver-phosphate': {coefficients: [3, 1, 1]},
+  'silver-chloride': {coefficients: [2, 1, 2]},
+  'barium-copper': {coefficients: [1, 1, 1], persistent: 0},
+  'barium-cobalt': {coefficients: [1, 1, 1], persistent: 0},
+  'barium-carbonate': {coefficients: [1, 1, 1]},
+  'sulfite-manganese': {coefficients: [2, 5, 2], colored: 0},
+  'sulfite-chromium': {coefficients: [1, 3, 2], colored: 0},
+  'copper-iodide': {coefficients: [2, 4, 2], colored: 0, output: 'CuI↓'},
+  'zinc-iron': {coefficients: [1, 1, 1], colored: 1},
+  'zinc-silver': {coefficients: [1, 2, 2]},
+  'barium-sulfite': {coefficients: [1, 1, 1]},
+  'phosphate-indicator': {kind: 'dye', defaults: [3, 4]},
+  'barium-acid': {coefficients: [1, 1, 1]},
+  'iodide-base-control': {kind: 'control'},
+  'iron-control': {kind: 'control', persistent: 1},
+  'nickel-iodide-control': {kind: 'control', persistent: 0},
+};
+
+const formatAmount = amount => amount.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+const maxDose = 12;
+const modelNote = 'Порции задают относительное число частиц. Уровень жидкости, цвет, пузырьки и осадок показаны условно.';
+const nearZero = value => Math.abs(value) < 0.000001;
+const tone = (from, to, portion) => `color-mix(in srgb, ${from} ${Math.round(portion * 100)}%, ${to})`;
+
+function modelLabels(experiment) {
+  return models[experiment.id].labels || experiment.react.slice(0, 2).map(id => substances[id][0]);
+}
+
+function fixedParticipant(experiment) {
+  if (experiment.react.length < 3) return '';
+  const reagent = experiment.react[2];
+  return reagent === 'h'
+    ? 'В этой модели заранее задана кислая среда.'
+    : `Дополнительно в модели присутствует ${substances[reagent][1].toLowerCase()}.`;
+}
+
+function initialAmounts(experiment) {
+  const model = models[experiment.id];
+  return model.defaults?.slice() || model.coefficients?.slice(0, 2).map(number => number * 2) || [4, 4];
+}
+
+function runModel(experiment, quantities) {
+  const {before, after, mid, react, product} = experiment;
+  const [a, b] = quantities;
+  const model = models[experiment.id];
+  const {kind, coefficients, colored, persistent, output} = model;
+  const labels = modelLabels(experiment);
+  const metric = output || (product[0] ? substances[product[0]][0] : '');
+  const fallbackColor = a + b === 0 || persistent !== undefined && quantities[persistent] === 0 ? clear : before[0];
+  const metalIndex = react.slice(0, 2).findIndex(id => id === 'zn' || id === 'fe');
+  const fallbackEffect = before[3] && (metalIndex === -1 || quantities[metalIndex]) ? before[3] : '';
+  const liquidAmount = a + b - (metalIndex === -1 ? 0 : quantities[metalIndex]);
+  const lack = !a || !b;
+  const initial = [lack && colored !== undefined && quantities[colored] === 0 ? clear : fallbackColor,
+    a + b === 0 ? 'Выбрано 0 порций обоих веществ.' : before[1], '', fallbackEffect];
+  const result = {initial, final: after.slice(), amount: null, factor: 0, metric: 'Наблюдение', observation: '', excess: '', liquidAmount};
+
+  if (lack) {
+    result.amount = kind === 'control' || kind === 'equilibrium' || kind === 'dye' ? null : 0;
+    result.metric = result.amount !== null ? (kind === 'neutralization' ? 'H₂O, образованная в реакции' : metric) : 'Наблюдение';
+    result.observation = a + b === 0 ? 'В пробирке нет выбранных реагентов.' : 'Контрольная проба с одним веществом.';
+    result.excess = a + b === 0 ? 'Оба вещества по 0' : `Осталось: ${labels[a ? 0 : 1]} (${a || b})`;
+    let frame = initial;
+    if (kind === 'neutralization' && a) {
+      frame = [before[0], 'Видна розовая окраска. Выбрана щёлочь с индикатором.'];
+    } else if (colored !== undefined && quantities[colored] || persistent !== undefined && quantities[persistent]) {
+      frame = [before[0], 'В пробирке остался только выбранный окрашенный реагент.', fallbackEffect ? '' : undefined, fallbackEffect];
+    } else {
+      frame = [clear, a + b ? 'Выбран только один из двух реагентов.' : 'Пустая контрольная проба.', '', fallbackEffect];
+    }
+    result.final = frame;
+    return result;
+  }
+
+  if (kind === 'control') {
+    result.observation = 'Видимого признака реакции нет.';
+    result.excess = 'Оба вещества остаются в пробе';
+    return result;
+  }
+
+  if (kind === 'dye') {
+    result.final[0] = tone(after[0], clear, Math.min(1, (a + b) / 10));
+    result.observation = 'Розовый фенолфталеин';
+    result.excess = 'Индикатор показывает среду.';
+    return result;
+  }
+
+  if (kind === 'equilibrium') {
+    const shift = b / (a + b);
+    result.final[0] = tone(after[0], before[0], shift);
+    result.observation = shift < 0.32 ? 'Преобладает оранжевый оттенок' : shift < 0.58 ? 'Промежуточный оттенок' : 'Жёлтый оттенок выражен сильнее';
+    result.final[1] = `${result.observation}. Изменение оттенка иллюстрирует смещение равновесия.`;
+    result.excess = 'Цвет показан качественно';
+    return result;
+  }
+
+  if (kind === 'amphoteric') {
+    const formed = Math.min(a, b / 3);
+    const dissolved = Math.min(formed, Math.max(0, b - 3 * formed));
+    result.amount = formed - dissolved;
+    result.factor = result.amount / (maxDose / 3);
+    result.metric = 'Остаток Al(OH)₃↓';
+    result.intermediate = mid;
+    result.intermediateFactor = formed / (maxDose / 3);
+    const excessBase = b - 3 * formed - dissolved;
+    const excessAl = a - formed;
+    result.excess = !nearZero(excessBase)
+      ? `Осталось OH⁻: ${formatAmount(excessBase)}`
+      : !nearZero(excessAl) ? `Осталось Al³⁺: ${formatAmount(excessAl)}` : 'Исходные частицы по модели израсходованы';
+    const explanation = nearZero(result.amount) ? 'Осадок растворился полностью.'
+      : nearZero(dissolved) ? 'Осадок сохранился. На его растворение щёлочи не осталось.'
+      : 'Часть осадка растворилась. На дне остался Al(OH)₃.';
+    result.final = [clear, `${explanation} В раствор перешло ${formatAmount(dissolved)} порций [Al(OH)₄]⁻.`,
+      result.amount > 0 ? mid[2] : ''];
+    result.observation = explanation;
+    return result;
+  }
+
+  const [perA, perB, perProduct] = coefficients;
+  const extent = Math.min(a / perA, b / perB);
+  const remaining = [a - perA * extent, b - perB * extent];
+  const excessIndex = remaining.findIndex(value => !nearZero(value));
+  result.amount = extent * perProduct;
+  result.metric = metric;
+  result.factor = extent / Math.min(maxDose / perA, maxDose / perB);
+  result.excess = excessIndex === -1
+    ? 'В идеальной модели оба израсходованы'
+    : `Избыток: ${labels[excessIndex]} (${formatAmount(remaining[excessIndex])})`;
+  result.observation = after[1];
+  if (colored !== undefined && !nearZero(remaining[colored])) {
+    const ratio = remaining[colored] / quantities[colored];
+    result.final[0] = tone(before[0], after[0], ratio);
+    result.final[1] += ` Часть исходной окраски сохраняется из-за избытка ${labels[colored]}.`;
+    if (experiment.id === 'permanganate' || experiment.id === 'sulfite-manganese') {
+      result.final[1] = 'Фиолетовая окраска частично сохраняется. В растворе ещё есть MnO₄⁻.';
+    }
+    result.observation = result.final[1];
+  }
+  if (kind === 'neutralization') {
+    const baseLeft = !nearZero(remaining[0]);
+    result.metric = 'H₂O, образованная в реакции';
+    result.final = baseLeft
+      ? [before[0], 'Модель показывает розовую окраску при заметном избытке щёлочи.']
+      : [clear, 'Модель показывает бесцветную форму индикатора.'];
+    result.observation = result.final[1];
+  }
+  return result;
+}
+
+function experimentsForPair(first, second) {
+  const isDirect = experiment => Number([first, second].every(id => experiment.react.slice(0, 2).includes(id)));
+  return experiments
+    .filter(experiment => [first, second].every(id => experiment.react.includes(id)))
+    .sort((a, b) => isDirect(b) - isDirect(a));
+}
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const storageKey = 'mini-chemistry.workbook.v1';
@@ -656,10 +1149,48 @@ const station = $('#station');
 const dialog = $('#substance-dialog');
 const progress = $('#top-progress');
 const frameNames = {before: 'До реакции', mid: 'Первая стадия', after: 'После реакции'};
+const metalEffects = ['metal', 'copper', 'deposit', 'silver'];
 let chosen = experiments[0];
 let category = 'all';
 let expanded = false;
 let dialogTrigger;
+
+function renderNotation(root) {
+  const pattern = /([₀₁₂₃₄₅₆₇₈₉]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[→⇄↑↓≈−–])/g;
+  const markers = {
+    '→': ['flow', 'даёт'], '⇄': ['equilibrium', 'обратимое превращение'],
+    '↑': ['up', 'газ'], '↓': ['down', 'осадок'],
+  };
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (node.parentElement.closest('option, output, script, style, textarea, sub, sup, .chemical-arrow')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    const parts = node.data.split(pattern);
+    if (parts.length === 1) continue;
+    const elements = parts.map((part, index) => {
+      if (index % 2 === 0) return part;
+      if (markers[part]) {
+        const [direction, name] = markers[part];
+        const marker = document.createElement('span');
+        marker.className = `chemical-arrow ${direction}`;
+        marker.setAttribute('role', 'img');
+        marker.setAttribute('aria-label', name);
+        return marker;
+      }
+      if (part === '−' || part === '–') return '-';
+      if (part === '≈') return '~';
+      const element = document.createElement(/[₀₁₂₃₄₅₆₇₈₉]/.test(part) ? 'sub' : 'sup');
+      element.textContent = part.normalize('NFKC').replaceAll('−', '-');
+      return element;
+    });
+    node.replaceWith(...elements);
+  }
+}
 
 function save() {
   if (!durable) return;
@@ -687,7 +1218,13 @@ function showSubstance(id, trigger) {
     <p class="label"><span class="swatch" style="--swatch:${shade}"></span>${formula}</p>
     <h2 id="substance-title">${name}</h2>
     <p><strong>Как распознать.</strong> ${property}</p>
-    <p><strong>Где встречается.</strong> ${use}</p>`;
+    <p><strong>Где встречается.</strong> ${use}</p>
+    ${experiments.some(item => item.react.includes(id)) ? `<div class="substance-links">
+      <h3>Опыты с этим реагентом</h3>
+      ${experiments.filter(item => item.react.includes(id)).map(item =>
+        `<button type="button" class="btn quiet" data-open-experiment="${item.id}">${item.title}</button>`).join('')}
+    </div>` : ''}`;
+  renderNotation($('#substance-card'));
   dialogTrigger = trigger;
   dialog.showModal();
   $('.close', dialog).focus();
@@ -780,6 +1317,7 @@ function wireQuiz(form, questions, id, onPerfect) {
       feedback.hidden = false;
       feedback.className = `feedback ${isCorrect ? 'good' : 'bad'}`;
       feedback.textContent = isCorrect ? `Верно. ${explanation}` : `Ответ: ${options[expected]}. ${explanation}`;
+      renderNotation(feedback);
     });
     score.textContent = `Результат: ${correct} из ${questions.length}`;
     retry.hidden = false;
@@ -824,33 +1362,83 @@ function wireQuiz(form, questions, id, onPerfect) {
   });
 }
 
-function showFrame(experiment, frame) {
-  const [fluid, description, solid, effect] = experiment[frame];
-  const stage = $('.stage', station);
-  const bubbles = [12, 35, 54, 74, 47].map((pos, index) =>
-    `<i style="--pos:${pos}%;--delay:-${index * 0.34}s"></i>`).join('');
-  stage.innerHTML = `
+function glassMarkup([fluid, , solid, effect], factor, liquidAmount) {
+  const bubbleCount = Math.max(2, Math.round(3 + 6 * factor));
+  const bubbles = effect === 'gas' ? Array.from({length: bubbleCount}, (_, index) =>
+    `<i style="--pos:${(index * 23 + 12) % 80}%;--delay:-${index * 0.23}s"></i>`).join('') : '';
+  return `<div class="glass" style="--fluid:${fluid}; --quantity:${factor}; --fill:${Math.round(25 + 2.5 * liquidAmount)}%" aria-hidden="true">
+    ${liquidAmount ? '<div class="liquid"></div>' : ''}
+    ${solid ? `<div class="sediment" style="--solid:${solid}"></div>` : ''}
+    ${metalEffects.includes(effect) ? `<div class="metal ${effect}"></div>` : ''}
+    ${bubbles ? `<div class="bubbles">${bubbles}</div>` : ''}
+    <div class="marks"></div>
+  </div>`;
+}
+
+function showFrame(frame, result) {
+  const visual = frame === 'before' ? result.initial : frame === 'mid' ? result.intermediate : result.final;
+  if (!visual) return;
+  const factor = frame === 'mid' ? result.intermediateFactor : result.factor;
+  $('.stage', station).innerHTML = `
     <span class="visual-frame">${frameNames[frame]}</span>
-    <div class="glass" style="--fluid:${fluid}" aria-hidden="true">
-      <div class="liquid"></div>
-      ${solid ? `<div class="sediment" style="--solid:${solid}"></div>` : ''}
-      ${['metal', 'copper'].includes(effect) ? `<div class="metal ${effect}"></div>` : ''}
-      ${effect === 'gas' ? `<div class="bubbles">${bubbles}</div>` : ''}
-      <div class="marks"></div>
-    </div>`;
-  $('.scene-description', station).textContent = description;
+    ${glassMarkup(visual, factor, result.liquidAmount)}`;
+  $('.scene-description', station).textContent = visual[1];
+  renderNotation($('.scene-description', station));
   $$('[data-frame]', station).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.frame === frame)));
+}
+
+function settingsMarkup(experiment, quantities) {
+  const fixed = fixedParticipant(experiment);
+  return `<fieldset class="amount-settings"><legend>Сколько взять в модели?</legend>
+    ${modelLabels(experiment).map((label, index) => `<div class="amount-field">
+      <label for="amount-${index}">${label}</label>
+      <output for="amount-${index}" id="amount-value-${index}">${quantities[index]}</output>
+      <input id="amount-${index}" type="range" min="0" max="${maxDose}" step="1" value="${quantities[index]}">
+    </div>`).join('')}
+    <p>${modelNote} ${fixed}</p>
+  </fieldset>`;
+}
+
+function runSummaryMarkup(experiment, result, quantities, reference) {
+  const labels = modelLabels(experiment);
+  const chemistry = result.amount === null ? result.observation :
+    `${result.metric}: ${formatAmount(result.amount)} усл. порц.`;
+  const compare = reference ? runModel(experiment, reference) : null;
+  const cell = item => item.amount === null ? item.observation :
+    `${item.metric}: ${formatAmount(item.amount)} усл. порц.`;
+  return `<div class="result-banner">
+    <strong>${chemistry}</strong>
+    <span>${result.excess}</span>
+  </div>
+  ${compare ? `<div class="compare-tubes">
+    <figure><div class="micro-stage">${glassMarkup(compare.final, compare.factor, compare.liquidAmount)}</div><figcaption>Проба А</figcaption></figure>
+    <figure><div class="micro-stage">${glassMarkup(result.final, result.factor, result.liquidAmount)}</div><figcaption>Текущая проба</figcaption></figure>
+  </div>
+  <table class="comparison">
+    <caption>Сравнение двух проб</caption>
+    <thead><tr><th scope="col">Что сравниваем</th><th scope="col">Проба А</th><th scope="col">Текущая проба</th></tr></thead>
+    <tbody>
+      ${labels.map((label, index) => `<tr><th scope="row">${label}, порции</th><td>${reference[index]}</td><td>${quantities[index]}</td></tr>`).join('')}
+      <tr><th scope="row">Результат</th><td>${cell(compare)}</td><td>${cell(result)}</td></tr>
+      <tr><th scope="row">Что осталось</th><td>${compare.excess}</td><td>${result.excess}</td></tr>
+    </tbody>
+  </table>` : ''}`;
 }
 
 function renderStation(experiment) {
   const state = simulations[experiment.id] ||= {ran: false, prediction: null};
   const {id, title, type, color, task, react, product, predict, equation, equation2, ionic, why, link, questions} = experiment;
+  const defaults = initialAmounts(experiment);
+  state.quantities ||= defaults.slice();
+  if (state.ran && !state.latest) state.latest = defaults.slice();
+  let activeFrame = 'before';
+  let current = runModel(experiment, state.latest || state.quantities);
   const frames = experiment.mid ? ['before', 'mid', 'after'] : ['before', 'after'];
   station.style.setProperty('--accent', color);
   station.innerHTML = `
     <div class="station-head">
       <div><p class="label">Рабочее место · ${categories[type]}</p><h3 tabindex="-1">${title}</h3></div>
-      <span class="sim-badge">Симуляция</span>
+      <a class="sim-badge" href="#experiments">К каталогу</a>
     </div>
     <div class="station-grid">
       <div class="station-visual">
@@ -864,39 +1452,72 @@ function renderStation(experiment) {
         <h4>Как думаешь?</h4><p>${task}</p>
         <p class="label">Вещества в модели</p>
         <div class="chips">${chips(react)}</div>
+        ${settingsMarkup(experiment, state.quantities)}
         <fieldset class="forecast"><legend>Твой прогноз</legend><div class="choice-list">
           ${predict.slice(0, -1).map((text, value) => makeOption('prediction', value, text)).join('')}
         </div></fieldset>
         <div class="sim-actions">
-          <button class="btn primary" id="run-reaction" type="button"><span aria-hidden="true">▷</span> Запустить опыт</button>
+          <button class="btn primary" id="run-reaction" type="button">Запустить опыт</button>
           <button class="btn quiet" id="reset-reaction" type="button" ${state.ran ? '' : 'hidden'}>Сбросить пробирку</button>
         </div>
         <p class="feedback" id="prediction-feedback" role="status"></p>
+        <p id="adjustment-status" class="feedback" role="status"></p>
       </div>
     </div>
     <div class="breakdown" ${state.ran ? '' : 'hidden'}>
+      <div id="run-summary" aria-live="polite"></div>
+      <div class="compare-actions">
+        <button class="btn quiet" id="pin-trial" type="button">Сохранить как пробу А</button>
+        <button class="btn quiet" id="clear-trial" type="button">Убрать пробу А</button>
+        <p>Потом измени одну порцию и запусти опыт ещё раз.</p>
+      </div>
       <div class="breakdown-grid">
         <div class="explain-card"><h4>За счёт чего идёт реакция?</h4><p>${why}</p><p>${link}</p></div>
-        <div class="explain-card"><h4>Что получилось?</h4>
+        <div class="explain-card"><h4>${type === "control" ? "Частицы в модели" : "Уравнения модели"}</h4>
           ${equation ? `<span class="eq">${equation}</span>` : ''}
           <span class="eq">${ionic}</span>
           ${equation2 ? `<span class="eq">${equation2}</span>` : ''}
-          <div class="chips">${chips(product)}</div>
+          ${product.length ? `<div class="chips">${chips(product)}</div>` : ''}
         </div>
       </div>
       ${notesMarkup(id, 'Что изменилось? Отдельно запиши наблюдение и его объяснение.')}
-      <div class="practice"><h4>Проверь, что понял</h4>${quizMarkup(questions, id)}</div>
+      <div class="practice"><h4>Проверь, что понял</h4><p class="practice-context">Вопросы относятся к исходному варианту модели при стартовых порциях.</p>${quizMarkup(questions, id)}</div>
     </div>`;
 
+  renderNotation(station);
   const predictionInputs = $$('input[name=prediction]', station);
   const predictionFeedback = $('#prediction-feedback', station);
   const breakdown = $('.breakdown', station);
   const reset = $('#reset-reaction', station);
   const frameButtons = $$('[data-frame]', station);
+  const amountInputs = $$('input[type=range]', station);
+  const adjustmentStatus = $('#adjustment-status', station);
+  const pin = $('#pin-trial', station);
+  const clearReference = $('#clear-trial', station);
+  function showCurrent(frame) {
+    activeFrame = frame;
+    showFrame(frame, current);
+  }
+  function updateSummary() {
+    $('#run-summary', station).innerHTML = runSummaryMarkup(experiment, current, state.latest, state.reference);
+    renderNotation($('#run-summary', station));
+    clearReference.hidden = !state.reference;
+    pin.textContent = state.reference ? 'Заменить пробу А' : 'Сохранить как пробу А';
+  }
+  function updateFrames() {
+    frameButtons.forEach(button => {
+      button.disabled = button.dataset.frame !== 'before'
+        && (!state.ran || button.dataset.frame === 'mid' && !current.intermediate);
+    });
+  }
   function showPrediction() {
     predictionFeedback.className = 'feedback';
     predictionFeedback.textContent = '';
-    if (!state.ran || state.prediction === null) return;
+    if (!state.ran || state.prediction === null || state.latest.some(amount => amount === 0)) return;
+    if (state.latest.some((amount, index) => amount !== defaults[index])) {
+      predictionFeedback.textContent = 'Для новых порций сверь прогноз с текущим наблюдением.';
+      return;
+    }
     const matched = state.prediction === predict.at(-1);
     predictionFeedback.classList.add(matched ? 'good' : 'bad');
     predictionFeedback.textContent = matched ? 'Прогноз подтвердился.' : 'Сравни прогноз с тем, что появилось в пробирке.';
@@ -910,41 +1531,77 @@ function renderStation(experiment) {
       save();
     });
   });
-  frameButtons.forEach(button => button.addEventListener('click', () => showFrame(experiment, button.dataset.frame)));
+  frameButtons.forEach(button => button.addEventListener('click', () => showCurrent(button.dataset.frame)));
+  amountInputs.forEach((input, index) => input.addEventListener('input', () => {
+    state.quantities[index] = Number(input.value);
+    $(`#amount-value-${index}`, station).textContent = input.value;
+    if (state.ran) {
+      adjustmentStatus.textContent = 'Порции изменились. Запусти новую пробу, чтобы увидеть результат.';
+    } else {
+      current = runModel(experiment, state.quantities);
+      showCurrent(activeFrame);
+    }
+    save();
+  }));
   $('#run-reaction', station).addEventListener('click', () => {
     state.ran = true;
+    state.latest = state.quantities.slice();
+    current = runModel(experiment, state.latest);
     predictionInputs.forEach(input => { input.disabled = true; });
-    frameButtons.forEach(button => { button.disabled = false; });
-    showFrame(experiment, experiment.mid ? 'mid' : 'after');
+    updateFrames();
+    showCurrent(current.intermediate ? 'mid' : 'after');
     showPrediction();
+    updateSummary();
+    adjustmentStatus.textContent = '';
     reset.hidden = false;
     breakdown.hidden = false;
+    save();
+  });
+  pin.addEventListener('click', () => {
+    state.reference = state.latest.slice();
+    updateSummary();
+    save();
+  });
+  clearReference.addEventListener('click', () => {
+    delete state.reference;
+    updateSummary();
+    pin.focus();
     save();
   });
   reset.addEventListener('click', () => {
     state.ran = false;
     state.prediction = null;
+    delete state.latest;
+    state.quantities = defaults.slice();
+    current = runModel(experiment, state.quantities);
+    amountInputs.forEach((input, index) => {
+      input.value = defaults[index];
+      $(`#amount-value-${index}`, station).textContent = input.value;
+    });
     predictionInputs.forEach(input => {
       input.checked = false;
       input.disabled = false;
     });
-    frameButtons.forEach(button => { button.disabled = button.dataset.frame !== 'before'; });
-    showFrame(experiment, 'before');
+    updateFrames();
+    showCurrent('before');
     showPrediction();
+    adjustmentStatus.textContent = '';
     breakdown.hidden = true;
     reset.hidden = true;
-    predictionInputs[0].focus();
+    amountInputs[0].focus();
     save();
   });
-  showFrame(experiment, state.ran ? (experiment.mid ? 'mid' : 'after') : 'before');
+  updateFrames();
+  showCurrent(state.ran ? (current.intermediate ? 'mid' : 'after') : 'before');
   showPrediction();
+  if (state.ran) updateSummary();
   wireNotes(station, id);
   wireQuiz($('form', station), questions, id, () => {
     completed.add(id);
     updateProgress();
     const selected = $('button[aria-pressed=true] [data-card-mark]', cards);
     if (selected) {
-      selected.textContent = '✓';
+      selected.classList.add('complete');
       selected.title = 'Самопроверка пройдена';
     }
   });
@@ -952,15 +1609,18 @@ function renderStation(experiment) {
 
 function renderCards() {
   const displayed = experiments.filter(item => category === 'all' || [item.type, item.extra].includes(category));
-  const visible = category === 'all' && !expanded ? displayed.slice(0, 3) : displayed;
-  cards.innerHTML = visible.map(({id, title, type, color, icon, subtitle}) => `
+  cards.innerHTML = displayed.map(({id, title, type, color, icon, subtitle}) => `
     <button class="reaction-card" type="button" style="--accent:${color}" data-experiment="${id}" aria-pressed="${id === chosen.id}">
       <span><span class="tag">${categories[type]}</span><strong>${title}</strong><span class="subtitle">${subtitle}</span></span>
-      <span class="card-mark" aria-hidden="true"><small data-card-mark ${completed.has(id) ? 'title="Самопроверка пройдена"' : ''}>${completed.has(id) ? '✓' : '↗︎'}</small><span class="chem-icon">${icon}</span></span>
+      <span class="card-mark" aria-hidden="true"><small data-card-mark class="${completed.has(id) ? 'complete' : ''}" ${completed.has(id) ? 'title="Самопроверка пройдена"' : ''}></small><span class="chem-icon">${icon}</span></span>
     </button>`).join('');
-  more.hidden = category !== 'all';
-  more.textContent = expanded ? 'Показать первые три опыта' : `Показать все опыты (${experiments.length})`;
-  more.setAttribute('aria-expanded', String(expanded));
+  $('#catalog-count').textContent = `В каталоге: ${displayed.length} из ${experiments.length}. Выбери опыт из списка.`;
+  more.hidden = displayed.length <= 6;
+  more.textContent = expanded ? 'Свернуть каталог' : 'Развернуть каталог';
+  more.setAttribute('aria-expanded', String(expanded && !more.hidden));
+  cards.classList.toggle('catalog-open', expanded || more.hidden);
+  cards.scrollTop = 0;
+  renderNotation(cards);
 }
 filters.innerHTML = Object.entries(categories).map(([id, name]) =>
   `<button class="filter" type="button" data-category="${id}" aria-pressed="${id === category}">${name}</button>`).join('');
@@ -974,17 +1634,58 @@ filters.addEventListener('click', event => {
 more.addEventListener('click', () => {
   expanded = !expanded;
   renderCards();
-  if (expanded) $$('.reaction-card', cards)[3]?.focus();
 });
-cards.addEventListener('click', event => {
-  const button = event.target.closest('[data-experiment]');
-  if (!button) return;
-  chosen = experiments.find(item => item.id === button.dataset.experiment);
-  $$('.reaction-card', cards).forEach(card => card.setAttribute('aria-pressed', String(card === button)));
-  renderStation(chosen);
+function openExperiment(id) {
+  const experiment = experiments.find(item => item.id === id);
+  if (!experiment) return;
+  if (dialog.open) {
+    dialogTrigger = null;
+    dialog.close();
+  }
+  chosen = experiment;
+  $$('.reaction-card', cards).forEach(card => card.setAttribute('aria-pressed', String(card.dataset.experiment === id)));
+  renderStation(experiment);
   $('h3', station).focus({preventScroll: true});
   station.scrollIntoView({block: 'start'});
+}
+cards.addEventListener('click', event => {
+  const button = event.target.closest('[data-experiment]');
+  if (button) openExperiment(button.dataset.experiment);
 });
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-open-experiment]');
+  if (button) openExperiment(button.dataset.openExperiment);
+});
+
+function renderPairPicker() {
+  const first = $('#mix-first');
+  const second = $('#mix-second');
+  const result = $('#mix-result');
+  const options = kit.map(id => `<option value="${id}">${substances[id][0].normalize('NFKC')} | ${substances[id][1]}</option>`).join('');
+  first.innerHTML = options;
+  second.innerHTML = options;
+  first.value = 'cu';
+  second.value = 'oh';
+  function constrainSecond() {
+    [...second.options].forEach(option => { option.disabled = option.value === first.value; });
+    if (second.value === first.value) second.value = kit.find(id => id !== first.value);
+    result.replaceChildren();
+  }
+  first.addEventListener('change', constrainSecond);
+  second.addEventListener('change', () => result.replaceChildren());
+  $('#inspect-pair').addEventListener('click', () => {
+    const matches = experimentsForPair(first.value, second.value);
+    const buttons = list => list.map(item => `<button class="btn quiet" type="button" data-open-experiment="${item.id}">${item.title}${item.react.length > 2 ? ' · с третьим участником' : ''}</button>`).join('');
+    if (matches.length) {
+      result.innerHTML = `<p>Подходящие модели: ${matches.length}.</p><div class="pair-links">${buttons(matches)}</div>`;
+    } else {
+      const related = experiments.filter(item => item.react.includes(first.value) || item.react.includes(second.value)).slice(0, 4);
+      result.innerHTML = `<p>Для этой пары пока нет проверенной модели. Вот опыты с одним из выбранных веществ.</p><div class="pair-links">${buttons(related)}</div>`;
+    }
+  });
+  $('[href="#mix"]').addEventListener('click', () => { $('#mix').open = true; });
+  constrainSecond();
+}
 
 function normalizeSearch(text) {
   return text.normalize('NFKC').toLowerCase().replaceAll('ё', 'е').replaceAll('йод', 'иод').replace(/[\s()-]/g, '');
@@ -1003,6 +1704,7 @@ function renderReagents() {
       <span><strong>${formula}</strong><small>${name}</small></span>
     </button>`;
   }).join('') || '<p role="status">Такого вещества в списке нет. Попробуй другую формулу или название.</p>';
+  renderNotation($('#reagent-items'));
 }
 $('#reagent-search').addEventListener('input', renderReagents);
 
@@ -1041,6 +1743,8 @@ renderCards();
 renderStation(chosen);
 renderReagents();
 renderHome();
+renderPairPicker();
+renderNotation(document.querySelector('main'));
 
 </script>
 </body>
